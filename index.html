@@ -2,504 +2,401 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>라온스테이 서면 | Guest Guidebook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B2C20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="라온스테이 서면" />
+  <title>라온스테이 서면 | 숙박 이용 안내</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-cream: #F8F5F0;
-      --bg-card: #EFE9E0;
-      --taupe-primary: #A68B6D;
-      --taupe-dark: #8A7054;
-      --taupe-light: #D5C6B3;
-      --taupe-soft: #E5DDD0;
-      --text-espresso: #43372E;
-      --text-muted: #7B6A5B;
-      --text-light: #9B8A7B;
-      --white: #FFFFFF;
-      --danger-soft: #FDF3F0;
-      --danger-border: #D9A79C;
-      --danger-text: #9E4738;
-      --font-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-      --shadow-soft: 0 8px 24px rgba(105, 84, 62, 0.08);
-      --shadow-btn: 0 4px 12px rgba(140, 114, 88, 0.22);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: #EDE7DD;
-      color: var(--text-espresso);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background-color: var(--bg-cream);
-      box-shadow: 0 0 40px rgba(67, 55, 46, 0.09);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .lang-bar {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      padding: 14px 16px 6px;
-      flex-wrap: wrap;
-    }
-
-    .lang-btn {
-      border: 1px solid var(--taupe-light);
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--taupe-primary);
-      border-color: var(--taupe-primary);
-      color: var(--white);
-      font-weight: 600;
-    }
-
-    .home-view {
-      padding: 10px 22px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      flex: 1;
-    }
-
-    .home-view.hidden, .detail-view.hidden { display: none; }
-
-    .dear-guest {
-      font-family: var(--font-serif);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      color: var(--taupe-dark);
-      margin-top: 6px;
-    }
-
-    .welcome-title {
-      font-family: var(--font-serif);
-      font-size: clamp(36px, 9.5vw, 44px);
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      color: var(--taupe-dark);
-      line-height: 1.15;
-      margin: 4px 0;
-    }
-
-    .property-badge {
-      font-family: var(--font-serif);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .welcome-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      word-break: keep-all;
-    }
-
-    /* 사각형 원본 사진 프레임 (원형/타원 마스크 제거) */
-    .hero-rect-wrapper {
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto 18px;
-    }
-
-    .hero-rect-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 3px solid var(--white);
-      box-shadow: var(--shadow-soft);
-      background-color: var(--bg-card);
-      position: relative;
-      cursor: pointer;
-    }
-
-    .hero-rect-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      filter: none;
-    }
-
-    .hero-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      background: rgba(67, 55, 46, 0.36);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      border: none;
-      cursor: pointer;
-    }
-
-    .hero-dot.active {
-      background: var(--white);
-      width: 14px;
-      border-radius: 999px;
-    }
-
-    .grid-instruction {
-      font-family: var(--font-serif);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--taupe-dark);
-      line-height: 1.45;
-      margin-bottom: 18px;
-      max-width: 290px;
-    }
-
-    .icon-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px 8px;
-      width: 100%;
-      margin-bottom: 24px;
-    }
-
-    .grid-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 2px;
-    }
-
-    .grid-item:active { transform: scale(0.94); }
-
-    .circle-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background-color: var(--taupe-primary);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(138, 112, 84, 0.2);
-      margin-bottom: 6px;
-    }
-
-    .circle-icon svg {
-      width: 25px;
-      height: 25px;
-      stroke: var(--white);
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .grid-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-espresso);
-      line-height: 1.25;
-      word-break: keep-all;
-    }
-
-    .pill-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 270px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background-color: var(--taupe-primary);
-      color: var(--white);
-      font-family: var(--font-serif);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: var(--shadow-btn);
-    }
-
-    .home-footer-note {
-      margin-top: 20px;
-      font-size: 11.5px;
-      color: var(--text-light);
-    }
-
-    .detail-view { display: flex; flex: 1; min-height: calc(100vh - 46px); }
-
-    .side-rail {
-      width: 52px;
-      flex-shrink: 0;
-      padding: 10px 6px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      border-right: 1px solid rgba(166, 139, 109, 0.2);
-      background: rgba(239, 233, 224, 0.45);
-    }
-
-    .rail-home-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--taupe-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin-bottom: 4px;
-    }
-
-    .rail-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--taupe-primary);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0.78;
-    }
-
-    .rail-icon-btn.active {
-      background-color: var(--text-espresso);
-      opacity: 1;
-      transform: scale(1.08);
-    }
-
-    .rail-icon-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke: var(--white);
-      fill: none;
-      stroke-width: 1.9;
-    }
-
-    .detail-main {
-      flex: 1;
-      padding: 12px 18px 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .detail-header {
-      text-align: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(166, 139, 109, 0.25);
-    }
-
-    .detail-step-tag {
-      font-family: var(--font-serif);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: var(--taupe-primary);
-    }
-
-    .detail-serif-title {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--taupe-dark);
-    }
-
-    .detail-local-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-espresso);
-      margin-top: 4px;
-    }
-
-    .guide-card {
-      background-color: var(--white);
-      border: 1px solid rgba(166, 139, 109, 0.25);
-      border-radius: 18px;
-      padding: 18px 16px;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 14px;
-    }
-
-    .guide-card-cream {
-      background-color: var(--bg-card);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .wifi-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--bg-cream);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      border: 1px solid rgba(166, 139, 109, 0.2);
-    }
-
-    .wifi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .wifi-value { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--text-espresso); }
-
-    .copy-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 999px;
-      background-color: var(--taupe-primary);
-      color: var(--white);
-      border: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 6px;
-    }
-
-    .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .step-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; word-break: keep-all; }
-    .step-num {
-      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-      background-color: var(--taupe-primary); color: var(--white);
-      font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-    }
-    .bullet-dot {
-      flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%;
-      background-color: var(--taupe-primary); margin-top: 8px;
-    }
-
-    .highlight-badge {
-      display: inline-block; background: var(--bg-card); color: var(--taupe-dark);
-      font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
-    }
-
-    .warning-box {
-      background-color: var(--danger-soft); border: 1px solid var(--danger-border);
-      color: var(--danger-text); border-radius: 12px; padding: 12px; font-size: 12.5px;
-    }
-
-    .checklist-item {
-      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
-      background: var(--bg-cream); border: 1px solid rgba(166, 139, 109, 0.28);
-      border-radius: 14px; margin-bottom: 10px; cursor: pointer;
-    }
-
-    .check-box-circle {
-      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--taupe-primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--white);
-    }
-
-    .checklist-item.checked .check-box-circle { background: var(--taupe-primary); color: var(--white); }
-    .checklist-item.checked .checklist-text { text-decoration: line-through; color: var(--text-muted); }
-
-    .detail-footer { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .nav-prev-next { display: flex; width: 100%; gap: 8px; }
-    .nav-pill-btn {
-      flex: 1; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--taupe-light);
-      background: var(--white); color: var(--taupe-dark); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .page-indicator { font-family: var(--font-serif); font-size: 13px; font-weight: 600; color: var(--taupe-dark); }
-
-    .toast {
-      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: var(--text-espresso); color: var(--white); padding: 11px 20px; border-radius: 999px;
-      font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 999;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    :root{--bg:#F6F1EA;--card:#FFFFFF;--soft:#EFE7DC;--tx:#2C2119;--mu:#766658;--ac:#9E6D3B;--dk:#4A3525;--ac-bg:#F3E9DC;--bd:#E5DACA;--er:#B34535;--er-bg:#FCF0EE;--er-bd:#EAC5BE}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;background:#E9E0D4;color:var(--tx);line-height:1.5;min-height:100vh}
+    body.lock{overflow:hidden}
+    .app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 32px rgba(44,33,25,.12);padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+    .hero{position:relative;width:100%;height:300px;overflow:hidden;background:var(--dk);border-radius:0 0 24px 24px;box-shadow:0 8px 20px rgba(44,33,25,.15)}
+    .hero-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 52%}
+    .hero-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;color:#F6F1EA;background:#5C4332;font-size:13px}
+    .hero-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,21,14,.1) 0%,rgba(30,21,14,.04) 48%,rgba(28,19,12,.72) 100%);pointer-events:none}
+    .hero-txt{position:absolute;left:20px;right:20px;bottom:18px;color:#FFF}
+    .badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.07em;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:7px}
+    .hero-title{font-family:"Noto Serif KR",Georgia,serif;font-size:25px;font-weight:700;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+    .hero-sub{font-size:13px;opacity:.92;margin-top:4px}
+    .lang-wrap{padding:15px 16px 6px}
+    .lang-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--soft);padding:5px;border-radius:14px;border:1px solid var(--bd)}
+    .lang-btn{border:none;background:transparent;color:var(--mu);font:600 13px/1 inherit;padding:9px 4px;border-radius:10px;cursor:pointer}
+    .lang-btn.active{background:var(--card);color:var(--dk);box-shadow:0 2px 6px rgba(44,33,25,.1)}
+    .hint{padding:8px 18px 10px;font-size:12.5px;color:var(--mu);font-weight:500}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 16px}
+    .menu-card{position:relative;border:1px solid var(--bd);background:var(--card);border-radius:18px;padding:16px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:106px;cursor:pointer;font-family:inherit;color:var(--tx);box-shadow:0 4px 14px rgba(44,33,25,.05);transition:transform .12s,background .15s,border-color .15s}
+    .menu-card:active{transform:scale(.95);background:var(--ac-bg);border-color:var(--ac)}
+    .menu-card.emg{background:#FBF4EB;border-color:#DEC8AE}
+    .num{position:absolute;top:8px;left:9px;font-size:10px;font-weight:700;color:#B4A392}
+    .ico{width:46px;height:46px;border-radius:15px;background:var(--ac-bg);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .menu-card.emg .ico{background:var(--ac);color:#FFF}
+    .ico svg{width:24px;height:24px;display:block}
+    .lbl{font-size:12px;font-weight:600;text-align:center;line-height:1.25;word-break:keep-all}
+    .footer-card{margin:18px 16px 0;padding:15px 17px;border-radius:18px;background:var(--dk);color:#F6F1EA;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 20px rgba(44,33,25,.14)}
+    .f-lbl{font-size:11px;opacity:.8}
+    .f-tel{font-size:16px;font-weight:700;margin-top:2px}
+    .call-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:12px;background:var(--ac);color:#FFF;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0}
+    .thanks{text-align:center;padding:16px 20px 6px;font-size:12.5px;color:var(--mu)}
+    .overlay{position:fixed;inset:0;background:rgba(28,20,14,.54);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100;display:flex;justify-content:center;align-items:flex-end}
+    .overlay.open{opacity:1;pointer-events:auto}
+    .sheet{width:100%;max-width:480px;max-height:92vh;background:var(--bg);border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .25s cubic-bezier(.22,1,.36,1);overflow:hidden}
+    .overlay.open .sheet{transform:translateY(0)}
+    .handle{width:40px;height:4px;border-radius:99px;background:#CFC2B2;margin:10px auto 4px;flex-shrink:0}
+    .s-head{display:flex;align-items:center;gap:11px;padding:10px 16px 12px;border-bottom:1px solid var(--bd);flex-shrink:0}
+    .s-ico{width:40px;height:40px;border-radius:12px;background:var(--ac-bg);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .s-ico svg{width:22px;height:22px}
+    .s-tbox{flex:1;min-width:0}
+    .s-step{font-size:11px;font-weight:700;color:var(--ac);letter-spacing:.05em}
+    .s-title{font-size:18px;font-weight:700;line-height:1.25;word-break:keep-all}
+    .x-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:21px;line-height:1;cursor:pointer;flex-shrink:0}
+    .s-lang{display:flex;gap:6px;padding:10px 16px 0;flex-shrink:0}
+    .s-lang button{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--mu);font:600 12px/1 inherit;padding:7px 4px;border-radius:9px;cursor:pointer}
+    .s-lang button.active{background:var(--dk);color:#FFF;border-color:var(--dk)}
+    .s-body{padding:14px 16px 20px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px}
+    .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px}
+    .c-title{font-size:14px;font-weight:700;color:var(--dk);margin-bottom:10px}
+    .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .t-box{background:var(--ac-bg);border-radius:13px;padding:14px 10px;text-align:center}
+    .t-lbl{font-size:12px;font-weight:600;color:var(--ac)}
+    .t-val{font-size:20px;font-weight:700;color:var(--dk);margin:4px 0 6px}
+    .t-note{font-size:11.5px;color:var(--mu);word-break:keep-all;line-height:1.35}
+    .steps,.bullets{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .steps li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.48;word-break:keep-all}
+    .snum{width:23px;height:23px;border-radius:50%;background:var(--ac);color:#FFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+    .snum.org{background:#D9772B}
+    .bullets li{position:relative;padding-left:15px;font-size:14px;line-height:1.48;word-break:keep-all}
+    .bullets li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+    .note{background:var(--ac-bg);border:1px solid #E2D1BA;border-radius:13px;padding:12px 14px;font-size:13px;color:var(--dk);word-break:keep-all}
+    .warn{background:var(--er-bg);border:1px solid var(--er-bd);border-radius:13px;padding:13px 14px;font-size:13.5px;color:var(--er);font-weight:600;word-break:keep-all}
+    .w-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px}
+    .w-key{font-size:11px;color:var(--mu);font-weight:600}
+    .w-val{font-size:15px;font-weight:700;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+    .copy-btn{border:none;background:var(--dk);color:#FFF;font:600 12px/1 inherit;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .copy-btn.ok{background:#4E7A51}
+    .qr{margin-top:10px;padding:13px;border-radius:13px;background:#FFF;border:1px dashed #D3C3AF;text-align:center}
+    .qr img{width:168px;height:168px;display:block;margin:0 auto 8px;border-radius:8px}
+    .qr p{font-size:12px;color:var(--mu);word-break:keep-all}
+    .p3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .pb{border:1px solid var(--bd);background:#FAF6F0;border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;font-weight:600}
+    .pb b{display:block;font-size:15px;color:var(--dk);margin-bottom:2px}
+    .pb.pwr b{color:#D9772B}
+    .pstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#2D2622;padding:10px;border-radius:12px;color:#F4EDE4;text-align:center;font-size:11px}
+    .pstrip div{padding:6px 4px;border-radius:8px;background:rgba(255,255,255,.09);line-height:1.3}
+    .chk{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
+    .chk.done{background:#F1F6F1;border-color:#B9CEB9}
+    .cbox{width:22px;height:22px;border-radius:7px;border:2px solid #BFB0A0;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#FFF;font-size:13px;font-weight:700}
+    .chk.done .cbox{background:#4E7A51;border-color:#4E7A51}
+    .ctxt{font-size:14px;font-weight:500;word-break:keep-all}
+    .chk.done .ctxt{text-decoration:line-through;color:#6E7E6F}
+    .pbar{height:7px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:10px}
+    .pfill{height:100%;background:#4E7A51;transition:width .2s}
+    .hrs{font-size:23px;font-weight:700;color:var(--dk);text-align:center;padding:12px;border-radius:13px;background:var(--ac-bg);margin-bottom:10px;letter-spacing:.03em}
+    .rule{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--er-bg);border:1px solid var(--er-bd);color:var(--er);font-weight:600;font-size:14px;word-break:keep-all}
+    .r-ico{width:34px;height:34px;border-radius:50%;background:#FFF;border:1px solid var(--er-bd);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .s-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card);flex-shrink:0}
+    .nbtn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 13px/1 inherit;padding:12px 8px;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nbtn.pri{background:var(--dk);border-color:var(--dk);color:#FFF}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:rgba(44,33,25,.92);color:#FFF;font-size:13px;font-weight:600;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:200;white-space:nowrap}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="lang-bar" role="group" aria-label="Language Selector">
-      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
-      <button type="button" class="lang-btn" data-lang="en">English</button>
-      <button type="button" class="lang-btn" data-lang="zh">中文</button>
-      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
-    </div>
-
-    <main id="homeView" class="home-view">
-      <div class="dear-guest">DEAR GUEST</div>
-      <h1 class="welcome-title">WELCOME!</h1>
-      <div class="property-badge">RAON STAY SEOMYEON</div>
-      <p id="welcomeSubtitle" class="welcome-subtitle">편안한 휴식을 위한 숙박 이용 안내 가이드북</p>
-
-      <div class="hero-rect-wrapper">
-        <div class="hero-rect-frame" id="heroFrame">
-          <img id="heroImage" src="./1795439305801.png" alt="라온스테이 서면 공간 사진" />
-          <div class="hero-dots" id="heroDots">
-            <button type="button" class="hero-dot active" data-slide="0" aria-label="Photo 1"></button>
-            <button type="button" class="hero-dot" data-slide="1" aria-label="Photo 2"></button>
-            <button type="button" class="hero-dot" data-slide="2" aria-label="Photo 3"></button>
-          </div>
-        </div>
+  <div class="app">
+    <header class="hero">
+      <img id="heroImg" src="./1795439305801.png" alt="라온스테이 서면" class="hero-img" />
+      <div class="hero-scrim"></div>
+      <div class="hero-txt">
+        <span class="badge" id="heroBadge">숙박 이용 가이드북</span>
+        <h1 class="hero-title" id="brandTitle">라온스테이 서면</h1>
+        <p class="hero-sub" id="brandSub">편안한 휴식을 위한 숙박 이용 안내</p>
       </div>
+    </header>
+    <div class="lang-wrap">
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="kr">한국어</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="cn">中文</button>
+        <button type="button" class="lang-btn" data-lang="jp">日本語</button>
+      </div>
+    </div>
+    <p class="hint" id="sectionHint">원하시는 아이콘을 눌러 세부 안내를 확인하세요.</p>
+    <main class="grid" id="menuGrid"></main>
+    <section class="footer-card">
+      <div>
+        <div class="f-lbl" id="emergencyLabel">비상 연락처</div>
+        <div class="f-tel" id="footerPhone">+82 10-1234-5678</div>
+      </div>
+      <a href="tel:+821012345678" class="call-btn" id="callBtn">전화하기</a>
+    </section>
+    <p class="thanks" id="footerThanks">편안하고 행복한 여행 되시길 바랍니다.</p>
+  </div>
 
-      <p id="gridInstruction" class="grid-instruction">아래 아이콘을 눌러<br />숙소 이용 안내를 확인하세요!</p>
+  <div class="overlay" id="detailOverlay">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="handle"></div>
+      <div class="s-head">
+        <div class="s-ico" id="sheetIcon"></div>
+        <div class="s-tbox">
+          <div class="s-step" id="sheetStep">STEP 01</div>
+          <h2 class="s-title" id="sheetTitle"></h2>
+        </div>
+        <button type="button" class="x-btn" id="closeBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="s-lang">
+        <button type="button" class="active" data-lang="kr">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="cn">中文</button>
+        <button type="button" data-lang="jp">日本語</button>
+      </div>
+      <div class="s-body" id="sheetBody"></div>
+      <div class="s-foot">
+        <button type="button" class="nbtn" id="prevBtn"></button>
+        <button type="button" class="nbtn pri" id="nextBtn"></button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
 
-      <div id="iconGrid" class="icon-grid"></div>
+  <script>
+    const EMERGENCY_PHONE = "+82 10-1234-5678";
+    const EMERGENCY_TEL = "+821012345678";
+    const WIFI_ID = "KT_GiGA_5G_FC7A";
+    const WIFI_PW = "faef9kc703";
+    const WIFI_QR_URL = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent("WIFI:T:WPA;S:" + WIFI_ID + ";P:" + WIFI_PW + ";;");
 
-      <a href="tel:+821025960645" class="pill-cta" id="homeContactBtn">
-        <span id="homeContactLabel">CONTACT</span>
-      </a>
-      <p id="homeClosingText" class="home-footer-note">라온스테이 서면에서 편안하고 행복한 여행 되시길 바랍니다.</p>
-    </main>
+    const ICONS = {
+      checkin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/></svg>',
+      wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>',
+      ac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20m-2.93-7.07L4.93 19.07m0-14.14 14.14 14.14"/></svg>',
+      induction:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.6"/><circle cx="15.5" cy="11" r="2.2"/><path d="M7 17h10"/></svg>',
+      footbath:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM8 9c0-1.5 1.5-2 1.5-3.5M12 9c0-1.5 1.5-2 1.5-3.5M16 9c0-1.5 1.5-2 1.5-3.5"/></svg>',
+      coffee:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h9v7a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-7ZM15 11h2a2 2 0 0 1 0 4h-2M4 20h14M9 6c0-1 1-1.5 1-2.5M12.5 6c0-1 1-1.5 1-2.5"/></svg>',
+      microwave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><rect x="5" y="8" width="10" height="7" rx="1"/><circle cx="18.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="18.5" cy="13" r="1.2"/><path d="M6 18v2M18 18v2"/></svg>',
+      laundry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13.5" r="4.5"/><path d="M8.5 13.5c1.5-1.4 3.5 1.4 7 0"/><circle cx="8" cy="6.5" r=".8" fill="currentColor"/><circle cx="11" cy="6.5" r=".8" fill="currentColor"/></svg>',
+      checkout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4m-6 7 1.5 1.5 3-3M9 16h6"/></svg>',
+      luggage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 20v1.5M15 20v1.5M10 11v5M14 11v5"/></svg>',
+      rules:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.2C4 16.4 7.4 20.5 12 22c4.6-1.5 8-5.6 8-10.3V6.5L12 3ZM12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/></svg>',
+      contact:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>'
+    };
 
-    <section id="detailView" class="detail-view hidden" aria-live="polite">
-      <aside class="side-rail" id="sideRail" aria-label="Section Navigation"></aside>
-      <div class="detail-main">
-        <div>
-          <header class="detail-header">
-            <div id="detailStepTag" class="detail
+    const UI = {
+      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료"},
+      en:{title:"Laon Stay Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done"},
+      cn:{title:"Laon Stay 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成"},
+      jp:{title:"Laon Stay 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了"}
+    };
+
+    const ITEMS = [
+      {num:"01",icon:"checkin",label:{kr:"체크인·아웃",en:"Check-in/Out",cn:"入退房",jp:"入退室"},title:{kr:"체크인 & 체크아웃",en:"Check-in & Check-out",cn:"入住与退房",jp:"チェックイン・アウト"},d:{type:"checkin",inL:{kr:"체크인",en:"Check-in",cn:"入住",jp:"チェックイン"},inT:{kr:"오후 4:00",en:"4:00 PM",cn:"下午 4:00",jp:"午後 4:00"},inN:{kr:"도어락 비밀번호 문자 발송",en:"Door code sent via SMS",cn:"门锁密码将通过短信发送",jp:"暗証番号はメッセージで送信"},outL:{kr:"체크아웃",en:"Check-out",cn:"退房",jp:"チェックアウト"},outT:{kr:"오전 11:00",en:"11:00 AM",cn:"上午 11:00",jp:"午前 11:00"},outN:{kr:"퇴실 시간 준수 부탁드립니다.",en:"Please strictly respect check-out time.",cn:"为了下一位客人的入住，请准时退房。",jp:"時間厳守をお願いいたします。"}}},
+      {num:"02",icon:"wifi",label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",jp:"Wi-Fi・TV"},title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",jp:"Wi-Fi とテレビミラーリング"},d:{type:"wifi",tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",jp:"テレビミラーリングの使い方"},steps:{kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],en:["Connect your phone to the room Wi-Fi.","Install the Google Home app on your phone.","Select the TV in the Google Home app.","Tap the Cast (screen transfer) button.","Once approved, your phone screen appears on the TV."],cn:["连接客房 Wi-Fi。","在手机上安装 Google Home 应用。","在 Google Home 应用中选择电视。","点击屏幕传输（投屏）按钮。","连接批准后，手机画面就会显示在电视上。"],jp:["Wi-Fi に接続します。","スマホに Google Home アプリをインストールします。","Google Home アプリで「テレビ」を選択します。","画面転送（キャスト）ボタンを押します。","接続が承認されると、スマホ画面がテレビに表示されます。"]}}},
+      {num:"03",icon:"ac",label:{kr:"냉난방기",en:"A/C & Heat",cn:"空调地暖",jp:"冷暖房"},title:{kr:"냉난방기 이용법",en:"A/C & Heating Guide",cn:"空调使用方法",jp:"冷暖房の使い方"},d:{type:"ac",pTitle:{kr:"리모컨 주요 버튼 안내",en:"Main Controller Buttons",cn:"控制器主要按钮",jp:"リモコン主要ボタン"},btns:{kr:[["①","전원(주황)",1],["②","모드",0],["③","온도 (+/-)",0]],en:[["①","Power",1],["②","Mode",0],["③","Temp (+/-)",0]],cn:[["①","电源(橙色)",1],["②","模式",0],["③","温度 (+/-)",0]],jp:[["①","電源",1],["②","モード",0],["③","温度 (+/-)",0]]},steps:{kr:["① 전원 버튼(주황색 아이콘): 전원을 켜거나 끕니다.","② 모드: 냉방, 난방, 제습, 송풍, 자동 등을 변경합니다.","③ 온도 (+/-): 희망 온도를 올리거나 내립니다."],en:["① Power button (orange icon): Turns the A/C on or off.","② Mode: Switch Cooling, Heating, Dehumidify, Fan, Auto.","③ Temperature (+/-): Raise or lower desired temperature."],cn:["① 电源按钮（橙色图标）：开启或关闭空调。","② 模式：切换制冷、供暖、除湿、送风、自动等。","③ 温度（+/-）：调节所需温度。"],jp:["① 電源ボタン（オレンジ色）：オン・オフを切り替えます。","② モード：冷房・暖房・除湿・送風・自動などを変更します。","③ 温度（+/-）：希望温度を上げ下げします。"]},note:{kr:"위 3가지 버튼만으로 조작해 주세요.",en:"Please operate using only the three buttons above.",cn:"请仅使用上述三个按钮进行操作。",jp:"上記の3つのボタンのみで操作してください。"}}},
+      {num:"04",icon:"induction",label:{kr:"인덕션",en:"Induction",cn:"电磁炉",jp:"IH調理器"},title:{kr:"인덕션 이용법",en:"Induction Cooktop",cn:"电磁炉使用方法",jp:"IH調理器の使い方"},d:{type:"induction",keys:{kr:["전원 (Power)","좌측 화구","타이머","우측 화구","일시정지","잠금 (3초)"],en:["Power","Left Burner","Timer","Right Burner","Pause","Lock (3 sec)"],cn:["电源","左侧炉头","定时","右侧炉头","暂停","锁定 (3秒)"],jp:["電源","左バーナー","タイマー","右バーナー","一時停止","ロック (3秒)"]},steps:{kr:["전원 켜기: 전원 버튼을 길게 터치하여 잠금 버튼을 활성화합니다.","잠금 해제: 잠금 버튼을 길게 터치해 해제하면 전원 버튼이 점멸합니다.","가동 시작: 전원 버튼을 다시 길게 터치하여 전원을 켭니다.","화력 조절: 사용할 화구의 + 버튼으로 켜고 - 버튼으로 조절합니다.","전원 끄기: 전원 버튼을 길게 터치해 끕니다. (잠시 LED가 점멸합니다.)"],en:["Activate: Hold Power to light up the Lock button.","Unlock: Hold Lock until Power blinks.","Power On: Hold Power to turn on the cooktop.","Heat Control: Touch + to start and - to adjust heat.","Power Off: Hold Power. The LED blinks briefly afterward."],cn:["激活：长按电源键以激活锁定键。","解锁：长按锁定键解锁，电源键会闪烁。","开机：再次长按电源键开机。","火力调节：轻触对应炉头的 + 键开启，- 键调小火力。","关机：长按电源键关机（指示灯会闪烁一段时间）。"],jp:["起動準備：電源ボタンを長押ししロックを点灯させます。","ロック解除：ロックボタンを長押しすると電源が点滅します。","電源オン：電源ボタンを長押しして電源を入れます。","火力調整：使うバーナーの + で開始し - で調整します。","電源オフ：電源ボタンを長押しします（しばらくLEDが点滅します）。"]}}},
+      {num:"05",icon:"footbath",label:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚池",jp:"足湯"},title:{kr:"족욕탕 사용법",en:"Foot Bath Guide",cn:"足浴池使用指南",jp:"足湯の使い方"},d:{type:"bullets",h:{kr:"힐링 족욕 안내",en:"Relaxing Foot Bath",cn:"舒缓足浴指南",jp:"ヒーリング足湯のご案内"},list:{kr:["배수 마개를 막고 온수를 받아주세요.","제공된 전용 입욕제만 사용 가능합니다.","사용 후 마개를 열어 물을 완전히 빼주세요."],en:["Close the drain stopper and fill with warm water.","Use ONLY the provided bath salts.","Open the stopper and drain all water after use."],cn:["塞住排水塞，注入温水。","只能使用客房内提供的专用入浴剂。","使用完毕后请打开塞子排干水。"],jp:["排水栓をしてお湯をためてください。","付属の専用入浴剤のみご使用いただけます。","ご利用後は栓を抜いてしっかり排水してください。"]}}},
+      {num:"06",icon:"coffee",label:{kr:"커피포트",en:"Coffee Pot",cn:"咖啡壶",jp:"コーヒーポット"},title:{kr:"커피포트 사용법",en:"Coffee Pot Guide",cn:"咖啡壶使用方法",jp:"コーヒーポットの使い方"},d:{type:"steps",h:{kr:"간단 사용 순서",en:"How to Operate",cn:"操作步骤",jp:"操作手順"},list:{kr:["전원: 원형 버튼을 한 번 눌러 전원을 켭니다.","온도 설정: 원형 버튼을 돌려 희망 온도를 맞춥니다.","가열 시작: 원형 버튼을 한 번 더 눌러 가열을 시작합니다."],en:["Power: Press the round button once to turn on.","Temperature: Turn the round dial to set temperature.","Heating: Press the round button once more to heat."],cn:["电源：按一次圆形按钮即可开机。","温度设置：旋转圆形按钮设置所需温度。","开始加热：再次按下圆形按钮开始加热。"],jp:["電源：丸いボタンを一度押して電源を入れます。","温度設定：丸いボタンを回して希望温度を設定します。","加熱開始：もう一度丸いボタンを押すと加熱が始まります。"]}}},
+      {num:"07",icon:"microwave",label:{kr:"전자레인지",en:"Microwave",cn:"微波炉",jp:"電子レンジ"},title:{kr:"전자레인지 사용법",en:"Microwave Guide",cn:"微波炉使用方法",jp:"電子レンジの使い方"},d:{type:"microwave",warn:{kr:"주의: 컵라면, 알루미늄 호일, 금속 용기, 껍질 있는 달걀은 절대 넣지 마세요!",en:"Warning: NEVER put cup noodles, aluminum foil, metal containers, or eggs with shells inside!",cn:"注意：切勿放入杯面、铝箔纸、金属容器或带壳鸡蛋！",jp:"注意：カップ麺、アルミホイル、金属容器、殻付き卵は絶対に入れないでください！"},qH:{kr:"빠른 사용 순서",en:"Quick Start",cn:"快速操作步骤",jp:"簡単操作手順"},qList:{kr:["출력 설정: ① 버튼을 한 번 눌러 P100 (700W)으로 설정합니다.","시간 설정: ⑤ 다이얼을 시계 방향으로 돌려 시간을 맞춥니다.","조리 시작: ③ 버튼을 한 번 눌러 조리를 시작합니다."],en:["Output: Press ① once to select P100 (700W).","Time: Turn dial ⑤ clockwise to set time.","Start: Press ③ once to start heating."],cn:["输出设置：按一次 ① 按钮设置为 P100 (700W)。","时间设置：顺时针旋转 ⑤ 旋钮设定时间。","开始烹饪：按一次 ③ 按钮开始加热。"],jp:["出力設定：① を一度押して P100 (700W) に設定します。","時間設定：⑤ ダイヤルを時計回りに回して時間を設定します。","調理開始：③ を一度押して加熱を始めます。"]},bH:{kr:"버튼별 기능 안내",en:"Button Guide",cn:"按钮功能说明",jp:"各ボタンの機能"},bList:{kr:["① 출력설정: 데우기 강도 조절 (700W, 500W 등)","② 예약 / 시간 / 해동: 조리 예약 및 냉동식품 해동","③ 조리시작 / +10초: 시작 및 누를 때마다 +10초","④ 정지 / 취소: 일시 정지 또는 설정 취소","⑤ 자동조리 선택 & 다이얼: 메뉴·시간·무게 조절"],en:["① Power Level: Adjust power (700W, 500W, etc.)","② Timer / Defrost: Schedule or defrost frozen food","③ Start / +10s: Start or add 10 seconds per press","④ Stop / Cancel: Pause or cancel settings","⑤ Auto Cook / Dial: Menu, time and weight"],cn:["① 输出设置：调节加热强度（700W、500W等）","② 预约/时间/解冻：预约及解冻冷冻食品","③ 开始/+10秒：开始加热，每按一次增加10秒","④ 停止/取消：暂停或取消设置","⑤ 自动菜单/旋钮：选择菜单或调节时间与重量"],jp:["① 出力設定：温め強度調整（700W、500Wなど）","② 予約/時間/解凍：予約・冷凍食品の解凍","③ 調理開始/+10秒：開始、押すたびに+10秒","④ 停止/取消：一時停止・設定取消","⑤ 自動メニュー/ダイヤル：メニュー・時間・重さ調整"]}}},
+      {num:"08",icon:"laundry",label:{kr:"세탁·건조",en:"Washer/Dryer",cn:"洗衣·烘干",jp:"洗濯・乾燥"},title:{kr:"세탁기 & 건조기",en:"Washing Machine & Dryer",cn:"洗衣机与烘干机",jp:"洗濯機・乾燥機"},d:{type:"laundry",wH:{kr:"세탁기 (아래쪽 기계)",en:"Washing Machine (Lower Unit)",cn:"洗衣机（下机）",jp:"洗濯機（下部）"},wList:{kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","세탁 시작: 시작 버튼을 길게 터치합니다."],en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Washing: Hold the start button."],cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择洗衣程序。","开始洗衣：长按启动按钮开始洗衣。"],jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","洗濯開始：スタートボタンを長押しします。"]},dH:{kr:"건조기 (위쪽 기계)",en:"Dryer (Upper Unit)",cn:"烘干机（上机）",jp:"乾燥機（上部）"},dList:{kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","건조 시작: 시작 버튼을 길게 터치합니다."],en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Drying: Hold the start button."],cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择烘干程序。","开始烘干：长按启动按钮开始烘干。"],jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","乾燥開始：スタートボタンを長押しします。"]}}},
+      {num:"09",icon:"checkout",label:{kr:"퇴실 준비",en:"Check-out",cn:"退房准备",jp:"退室準備"},title:{kr:"퇴실 준비 안내",en:"Check-out Checklist",cn:"退房前确认事项",jp:"退室前の準備"},d:{type:"checklist",h:{kr:"퇴실 전 체크리스트",en:"Before You Leave",cn:"退房前请确认",jp:"退室前のチェック"},list:{kr:["분리수거 및 쓰레기 배출","사용한 식기 설거지","조명, 냉난방기 소등 및 창문 단속"],en:["Separate and dispose of trash","Wash all used dishes","Turn off lights & A/C; lock windows and doors"],cn:["垃圾分类并倾倒","清洗用过的餐具","关闭灯光、空调地暖并关好门窗"],jp:["ゴミの分別と排出","使用した食器の洗浄","照明・冷暖房の消灯と戸締まりの確認"]}}},
+      {num:"10",icon:"luggage",label:{kr:"짐보관실",en:"Luggage",cn:"行李寄存",jp:"荷物預かり"},title:{kr:"짐보관실 이용",en:"Luggage Storage",cn:"行李寄存服务",jp:"荷物預かりのご案内"},d:{type:"luggage",h:{kr:"이용 시간",en:"Operating Hours",cn:"使用时间",jp:"利用時間"},hrs:"09:00 ~ 20:00",list:{kr:["3층 입구 계단에 있는 네임택을 작성한 뒤 보관해 주세요.","귀중품은 직접 휴대·보관하시기 바랍니다."],en:["Write your name tag on the stairs at the 3rd floor entrance before storing.","Please keep all valuables with you."],cn:["请在三楼入口楼梯处填写名牌后再存放行李。","贵重物品请自行随身保管。"],jp:["3階入口の階段にある名札をご記入のうえ保管してください。","貴重品はお客様ご自身で管理をお願いいたします。"]}}},
+      {num:"11",icon:"rules",label:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",jp:"利用規約"},title:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",jp:"利用規約"},d:{type:"rules",list:{kr:[["🚭","전 객실 금연 (위반 시 특수청소비 부과)"],["🐾","반려동물 입실 불가"]],en:[["🚭","Non-smoking in all areas (special cleaning fee applies)"],["🐾","Pets are not allowed"]],cn:[["🚭","全馆禁烟（违者将收取特殊清洁费）"],["🐾","禁止携带宠物入住"]],jp:[["🚭","全室禁煙（違反時は特殊清掃費用を請求いたします）"],["🐾","ペットの同伴は不可です"]]}}},
+      {num:"12",icon:"contact",emg:1,label:{kr:"비상 연락",en:"Contact",cn:"紧急联系",jp:"緊急連絡"},title:{kr:"비상 연락처 & 인사",en:"Emergency Contact",cn:"紧急联系方式",jp:"緊急連絡先"},d:{type:"contact",h:{kr:"Thank you & Have a Nice Stay!",en:"Thank you & Have a Nice Stay!",cn:"感谢您的入住！",jp:"ご滞在ありがとうございます！"},msg:{kr:"편안하고 행복한 여행 되시길 바랍니다. 긴급한 도움이 필요하시면 아래 번호로 연락해 주세요.",en:"We wish you a wonderful and relaxing stay. Please contact us below for urgent assistance.",cn:"祝您度过一段愉快舒适的时光。如需紧急帮助，请联系以下号码。",jp:"快適で素敵なご滞在になりますように。緊急のご用件は下記までご連絡ください。"}}}
+    ];
+
+    let lang = "kr", idx = -1, isOpen = false, toastTimer = null;
+    let checked = [false, false, false];
+    try {
+      const saved = JSON.parse(localStorage.getItem("laon_chk"));
+      if (Array.isArray(saved) && saved.length === 3) checked = saved;
+    } catch (_) {}
+
+    const $ = id => document.getElementById(id);
+
+    function heroFallback(img) {
+      const d = document.createElement("div");
+      d.className = "hero-fallback";
+      d.innerHTML = "<strong>라온스테이 서면</strong><span>1795439305801.png 파일을 index.html과 같은 폴더에 올려주세요.</span>";
+      img.replaceWith(d);
+    }
+
+    const heroImg = $("heroImg");
+    heroImg.addEventListener("error", () => heroFallback(heroImg));
+    if (heroImg.complete && heroImg.naturalWidth === 0) heroFallback(heroImg);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const t = UI[lang], prev = btn.textContent;
+        btn.textContent = t.copied;
+        btn.classList.add("ok");
+        showToast(t.toast);
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove("ok"); }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else fallbackCopy(text, done);
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+      cb();
+    }
+
+    const listSteps = (arr, org) =>
+      '<ol class="steps">' + arr.map((s, i) => '<li><span class="snum' + (org && i === 0 ? " org" : "") + '">' + (i + 1) + '</span><span>' + s + '</span></li>').join("") + "</ol>";
+    const listDots = arr => '<ul class="bullets">' + arr.map(s => "<li>" + s + "</li>").join("") + "</ul>";
+
+    function renderGrid() {
+      $("menuGrid").innerHTML = ITEMS.map((it, i) =>
+        '<button type="button" class="menu-card' + (it.emg ? " emg" : "") + '" data-open="' + i + '">' +
+        '<span class="num">' + it.num + '</span><span class="ico">' + ICONS[it.icon] + '</span>' +
+        '<span class="lbl">' + it.label[lang] + '</span></button>'
+      ).join("");
+    }
+
+    function renderSheet() {
+      const it = ITEMS[idx], d = it.d, t = UI[lang];
+      $("sheetIcon").innerHTML = ICONS[it.icon];
+      $("sheetStep").textContent = "STEP " + it.num;
+      $("sheetTitle").textContent = it.title[lang];
+      $("prevBtn").textContent = "← " + ITEMS[(idx - 1 + ITEMS.length) % ITEMS.length].label[lang];
+      $("nextBtn").textContent = ITEMS[(idx + 1) % ITEMS.length].label[lang] + " →";
+
+      let h = "";
+      if (d.type === "checkin") {
+        h = '<div class="card"><div class="t-grid">' +
+          '<div class="t-box"><div class="t-lbl">' + d.inL[lang] + '</div><div class="t-val">' + d.inT[lang] + '</div><div class="t-note">' + d.inN[lang] + '</div></div>' +
+          '<div class="t-box"><div class="t-lbl">' + d.outL[lang] + '</div><div class="t-val">' + d.outT[lang] + '</div><div class="t-note">' + d.outN[lang] + '</div></div>' +
+          '</div></div>';
+      } else if (d.type === "wifi") {
+        h = '<div class="card"><div class="c-title">Wi-Fi ZONE</div>' +
+          '<div class="w-row"><div><div class="w-key">ID (SSID)</div><div class="w-val">' + WIFI_ID + '</div></div><button type="button" class="copy-btn" data-copy="' + WIFI_ID + '">' + t.copy + '</button></div>' +
+          '<div class="w-row"><div><div class="w-key">PW (Password)</div><div class="w-val">' + WIFI_PW + '</div></div><button type="button" class="copy-btn" data-copy="' + WIFI_PW + '">' + t.copy + '</button></div>' +
+          '<div class="qr"><img id="qrImg" src="' + WIFI_QR_URL + '" alt="Wi-Fi QR" /><p>' + t.qr + '</p></div></div>' +
+          '<div class="card"><div class="c-title">' + d.tvH[lang] + '</div>' + listSteps(d.steps[lang], false) + '</div>';
+      } else if (d.type === "ac") {
+        h = '<div class="card"><div class="c-title">' + d.pTitle[lang] + '</div><div class="p3">' +
+          d.btns[lang].map(b => '<div class="pb' + (b[2] ? " pwr" : "") + '"><b>' + b[0] + '</b>' + b[1] + '</div>').join("") + '</div></div>' +
+          '<div class="card">' + listSteps(d.steps[lang], true) + '</div><div class="note">' + d.note[lang] + '</div>';
+      } else if (d.type === "induction") {
+        h = '<div class="card"><div class="c-title">NAVIEN magic</div><div class="pstrip">' +
+          d.keys[lang].map(k => "<div>" + k + "</div>").join("") + '</div></div>' +
+          '<div class="card">' + listSteps(d.steps[lang], false) + '</div>';
+      } else if (d.type === "bullets") {
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div>' + listDots(d.list[lang]) + '</div>';
+      } else if (d.type === "steps") {
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div>' + listSteps(d.list[lang], false) + '</div>';
+      } else if (d.type === "microwave") {
+        h = '<div class="warn">' + d.warn[lang] + '</div>' +
+          '<div class="card"><div class="c-title">' + d.qH[lang] + '</div>' + listSteps(d.qList[lang], false) + '</div>' +
+          '<div class="card"><div class="c-title">' + d.bH[lang] + '</div>' + listDots(d.bList[lang]) + '</div>';
+      } else if (d.type === "laundry") {
+        h = '<div class="card"><div class="c-title">' + d.wH[lang] + '</div>' + listSteps(d.wList[lang], false) + '</div>' +
+          '<div class="card"><div class="c-title">' + d.dH[lang] + '</div>' + listSteps(d.dList[lang], false) + '</div>';
+      } else if (d.type === "checklist") {
+        const cnt = checked.filter(Boolean).length, pct = Math.round(cnt / d.list[lang].length * 100);
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + ' (' + cnt + '/' + d.list[lang].length + ' ' + t.done + ')</div>' +
+          '<div class="pbar"><div class="pfill" style="width:' + pct + '%"></div></div>' +
+          '<div style="display:flex;flex-direction:column;gap:9px">' +
+          d.list[lang].map((txt, i) => '<div class="chk' + (checked[i] ? " done" : "") + '" data-check="' + i + '"><span class="cbox">' + (checked[i] ? "✓" : "") + '</span><span class="ctxt">' + txt + '</span></div>').join("") +
+          '</div></div>';
+      } else if (d.type === "luggage") {
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div><div class="hrs">' + d.hrs + '</div>' + listDots(d.list[lang]) + '</div>';
+      } else if (d.type === "rules") {
+        h = d.list[lang].map(r => '<div class="rule"><span class="r-ico">' + r[0] + '</span><span>' + r[1] + '</span></div>').join("");
+      } else if (d.type === "contact") {
+        h = '<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:700;color:var(--dk);margin-bottom:8px">' + d.h[lang] + '</div>' +
+          '<p style="font-size:14px;color:var(--mu);margin-bottom:14px;word-break:keep-all">' + d.msg[lang] + '</p>' +
+          '<div style="font-size:21px;font-weight:700;margin-bottom:14px">' + EMERGENCY_PHONE + '</div>' +
+          '<div style="display:flex;gap:8px"><a href="tel:' + EMERGENCY_TEL + '" class="call-btn" style="flex:1">' + t.call + '</a>' +
+          '<button type="button" class="copy-btn" style="padding:10px 16px" data-copy="' + EMERGENCY_PHONE + '">' + t.copy + '</button></div></div>';
+      }
+      $("sheetBody").innerHTML = h;
+      const qr = $("qrImg");
+      if (qr) qr.addEventListener("error", () => { qr.parentElement.hidden = true; });
+    }
+
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l === "kr" ? "ko" : l === "cn" ? "zh" : l;
+      const t = UI[l];
+      $("brandTitle").textContent = t.title;
+      $("brandSub").textContent = t.sub;
+      $("heroBadge").textContent = t.badge;
+      $("sectionHint").textContent = t.hint;
+      $("emergencyLabel").textContent = t.emg;
+      $("callBtn").textContent = t.call;
+      $("footerThanks").textContent = t.thanks;
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      renderGrid();
+      if (isOpen && idx >= 0) renderSheet();
+    }
+
+    function openItem(i) {
+      idx = i;
+      renderSheet();
+      if (!isOpen) {
+        isOpen = true;
+        document.body.classList.add("lock");
+        $("detailOverlay").classList.add("open");
+        if (history.pushState) history.pushState({guide: true}, "");
+      }
+      $("sheetBody").scrollTop = 0;
+    }
+
+    function closeDom() {
+      isOpen = false;
+      document.body.classList.remove("lock");
+      $("detailOverlay").classList.remove("open");
+    }
+
+    function requestClose() {
+      if (history.state && history.state.guide) history.back();
+      else closeDom();
+    }
+
+    $("footerPhone").textContent = EMERGENCY_PHONE;
+    $("callBtn").href = "tel:" + EMERGENCY_TEL;
+    $("closeBtn").addEventListener("click", requestClose);
+    $("detailOverlay").addEventListener("click", e => { if (e.target.id === "detailOverlay") requestClose(); });
+    $("prevBtn").addEventListener("click", () => { idx = (idx - 1 + ITEMS.length) % ITEMS.length; renderSheet(); $("sheetBody").scrollTop = 0; });
+    $("nextBtn").addEventListener("click", () => { idx = (idx + 1) % ITEMS.length; renderSheet(); $("sheetBody").scrollTop = 0; });
+    window.addEventListener("popstate", () => { if (isOpen) closeDom(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) requestClose(); });
+    document.addEventListener("click", e => {
+      const lb = e.target.closest("[data-lang]");
+      if (lb) return setLang(lb.dataset.lang);
+      const ob = e.target.closest("[data-open]");
+      if (ob) return openItem(Number(ob.dataset.open));
+      const cb = e.target.closest("[data-copy]");
+      if (cb) return copyText(cb.dataset.copy, cb);
+      const chk = e.target.closest("[data-check]");
+      if (chk) {
+        const i = Number(chk.dataset.check);
+        checked[i] = !checked[i];
+        try { localStorage.setItem("laon_chk", JSON.stringify(checked)); } catch (_) {}
+        renderSheet();
+      }
+    });
+
+    setLang("kr");
+  </script>
+</body>
+</html>
