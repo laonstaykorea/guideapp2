@@ -3,83 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#A68B6D" />
   <title>라온스테이 서면 | Guest Guidebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg-cream: #F8F5F0;
-      --bg-card: #FFFFFF;
-      --bg-soft: #EFE9E0;
-      --taupe: #A68B6D;
-      --taupe-dark: #876E53;
-      --taupe-light: #D8C9B6;
-      --text: #43372E;
-      --muted: #7C6B5C;
-      --border: #E5DACB;
-      --success: #2F7D5B;
+      --bg-card: #EFE9E0;
+      --taupe-primary: #A68B6D;
+      --taupe-dark: #8A7054;
+      --taupe-light: #D5C6B3;
+      --taupe-soft: #E5DDD0;
+      --text-espresso: #43372E;
+      --text-muted: #7B6A5B;
+      --text-light: #9B8A7B;
+      --white: #FFFFFF;
+      --danger-soft: #FDF3F0;
+      --danger-border: #D9A79C;
+      --danger-text: #9E4738;
       --font-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Nanum Gothic', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-soft: 0 8px 24px rgba(105, 84, 62, 0.08);
+      --shadow-btn: 0 4px 12px rgba(140, 114, 88, 0.22);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
 
     html, body {
-      margin: 0;
-      padding: 0;
+      width: 100%;
       min-height: 100vh;
-      background: #EAE3D8;
-      color: var(--text);
+      background-color: #EDE7DD;
+      color: var(--text-espresso);
       font-family: var(--font-sans);
-      line-height: 1.55;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    .app-frame {
+    .app-shell {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
       margin: 0 auto;
-      background: var(--bg-cream);
-      box-shadow: 0 12px 36px rgba(67, 55, 46, 0.12);
+      background-color: var(--bg-cream);
+      box-shadow: 0 0 40px rgba(67, 55, 46, 0.09);
       display: flex;
       flex-direction: column;
     }
 
     .lang-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      justify-content: center;
       gap: 6px;
-      padding: 12px 16px 8px;
-      background: var(--bg-cream);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      padding: 14px 16px 6px;
+      flex-wrap: wrap;
     }
 
     .lang-btn {
       border: 1px solid var(--taupe-light);
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--muted);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
       border-radius: 999px;
-      padding: 6px 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: var(--taupe);
-      border-color: var(--taupe);
-      color: #fff;
+      background: var(--taupe-primary);
+      border-color: var(--taupe-primary);
+      color: var(--white);
+      font-weight: 600;
     }
 
-    .hidden { display: none !important; }
-
     .home-view {
-      padding: 18px 20px 34px;
+      padding: 10px 22px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -87,610 +87,419 @@
       flex: 1;
     }
 
+    .home-view.hidden, .detail-view.hidden { display: none; }
+
     .dear-guest {
       font-family: var(--font-serif);
-      font-size: 0.75rem;
+      font-size: 12px;
+      font-weight: 600;
       letter-spacing: 0.28em;
       color: var(--taupe-dark);
-      margin-bottom: 2px;
+      margin-top: 6px;
     }
 
     .welcome-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 8.5vw, 2.75rem);
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: clamp(36px, 9.5vw, 44px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
       color: var(--taupe-dark);
-      margin: 0;
-      line-height: 1.1;
+      line-height: 1.15;
+      margin: 4px 0;
     }
 
-    .property-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 6px 0 14px;
-      font-weight: 700;
+    .property-badge {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    /* 사각형 원본 사진 프레임 (원형/타원 크롭 및 필터 없음) */
-    .hero-rect-box {
+    .welcome-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    /* 사각형 원본 사진 프레임 (원형/타원 마스크 제거) */
+    .hero-rect-wrapper {
       width: 100%;
       max-width: 340px;
-      aspect-ratio: 3 / 4;
-      border-radius: 0;
-      overflow: hidden;
-      border: 3px solid #fff;
-      box-shadow: 0 8px 22px rgba(67, 55, 46, 0.12);
-      background: var(--bg-soft);
-      position: relative;
-      margin-bottom: 14px;
+      margin: 0 auto 18px;
     }
 
-    .hero-rect-box img {
+    .hero-rect-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      box-shadow: var(--shadow-soft);
+      background-color: var(--bg-card);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hero-rect-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       display: block;
-      filter: none !important;
-      mix-blend-mode: normal !important;
+      filter: none;
     }
 
-    .img-fallback {
-      display: none;
+    .hero-dots {
       position: absolute;
-      inset: 0;
-      padding: 16px;
-      background: var(--bg-soft);
-      color: var(--text);
-      font-size: 0.82rem;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(67, 55, 46, 0.36);
+      padding: 4px 9px;
+      border-radius: 999px;
     }
 
-    .img-fallback.show { display: flex; }
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      cursor: pointer;
+    }
 
-    .tap-guide {
+    .hero-dot.active {
+      background: var(--white);
+      width: 14px;
+      border-radius: 999px;
+    }
+
+    .grid-instruction {
       font-family: var(--font-serif);
-      font-size: 0.72rem;
+      font-size: 11.5px;
+      font-weight: 600;
       letter-spacing: 0.14em;
       color: var(--taupe-dark);
-      margin-bottom: 14px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      max-width: 290px;
     }
 
-    /* 전체 13개 항목 그리드 */
     .icon-grid {
-      width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px 8px;
-      margin-bottom: 16px;
+      width: 100%;
+      margin-bottom: 24px;
     }
 
-    .icon-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
+    .grid-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
     }
 
-    .icon-circle {
-      width: 52px;
-      height: 52px;
+    .grid-item:active { transform: scale(0.94); }
+
+    .circle-icon {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: var(--taupe);
-      color: #fff;
+      background-color: var(--taupe-primary);
+      color: var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
-      box-shadow: 0 4px 10px rgba(135, 110, 83, 0.22);
+      box-shadow: 0 4px 10px rgba(138, 112, 84, 0.2);
+      margin-bottom: 6px;
     }
 
-    .icon-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
+    .circle-icon svg {
+      width: 25px;
+      height: 25px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .mode-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin-bottom: 16px;
-    }
-
-    .mode-pill-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--taupe-light);
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .wifi-strip {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      text-align: left;
-      font-size: 0.84rem;
-    }
-
-    .wifi-strip-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .wifi-strip code {
-      background: var(--bg-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: var(--taupe-dark);
-      font-weight: 700;
-    }
-
-    .copy-mini-btn {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      background: var(--bg-soft);
-      color: var(--taupe-dark);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 9px;
-      cursor: pointer;
-    }
-
-    .copy-mini-btn.copied {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .contact-pill {
-      width: 100%;
-      max-width: 260px;
-      border: none;
-      border-radius: 999px;
-      background: var(--taupe);
-      color: #fff;
-      font-family: var(--font-serif);
-      font-size: 0.85rem;
-      letter-spacing: 0.18em;
-      padding: 13px 20px;
+    .grid-label {
+      font-size: 11px;
       font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(135, 110, 83, 0.28);
+      color: var(--text-espresso);
+      line-height: 1.25;
+      word-break: keep-all;
     }
 
-    .detail-layout {
-      display: flex;
-      flex: 1;
-      min-height: calc(100vh - 52px);
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 270px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
     }
+
+    .home-footer-note {
+      margin-top: 20px;
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
+    .detail-view { display: flex; flex: 1; min-height: calc(100vh - 46px); }
 
     .side-rail {
       width: 52px;
       flex-shrink: 0;
-      background: var(--bg-soft);
-      border-right: 1px solid var(--border);
-      padding: 10px 6px;
+      padding: 10px 6px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      overflow-y: auto;
+      gap: 7px;
+      border-right: 1px solid rgba(166, 139, 109, 0.2);
+      background: rgba(239, 233, 224, 0.45);
     }
 
-    .rail-btn {
+    .rail-home-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--taupe-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .rail-icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: none;
-      background: var(--taupe-light);
-      color: var(--text);
-      font-size: 0.88rem;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.78;
+    }
+
+    .rail-icon-btn.active {
+      background-color: var(--text-espresso);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .rail-icon-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .detail-main {
+      flex: 1;
+      padding: 12px 18px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .detail-header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(166, 139, 109, 0.25);
+    }
+
+    .detail-step-tag {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--taupe-primary);
+    }
+
+    .detail-serif-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--taupe-dark);
+    }
+
+    .detail-local-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      margin-top: 4px;
+    }
+
+    .guide-card {
+      background-color: var(--white);
+      border: 1px solid rgba(166, 139, 109, 0.25);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+    }
+
+    .guide-card-cream {
+      background-color: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .wifi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-cream);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(166, 139, 109, 0.2);
+    }
+
+    .wifi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .wifi-value { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--text-espresso); }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      gap: 7px;
+      margin-top: 6px;
     }
 
-    .rail-btn.active {
-      background: var(--taupe);
-      color: #fff;
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .step-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; word-break: keep-all; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background-color: var(--taupe-primary); color: var(--white);
+      font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .bullet-dot {
+      flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%;
+      background-color: var(--taupe-primary); margin-top: 8px;
     }
 
-    .detail-content {
-      flex: 1;
-      padding: 18px 16px 32px;
+    .highlight-badge {
+      display: inline-block; background: var(--bg-card); color: var(--taupe-dark);
+      font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
 
-    .detail-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+    .warning-box {
+      background-color: var(--danger-soft); border: 1px solid var(--danger-border);
+      color: var(--danger-text); border-radius: 12px; padding: 12px; font-size: 12.5px;
     }
 
-    .detail-title {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      letter-spacing: 0.08em;
-      color: var(--taupe-dark);
-      margin: 0;
+    .checklist-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      background: var(--bg-cream); border: 1px solid rgba(166, 139, 109, 0.28);
+      border-radius: 14px; margin-bottom: 10px; cursor: pointer;
     }
 
-    .home-back-btn {
-      border: 1px solid var(--taupe-light);
-      background: #fff;
-      color: var(--taupe-dark);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+    .check-box-circle {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--taupe-primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--white);
     }
 
-    .detail-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(67, 55, 46, 0.05);
-      font-size: 0.92rem;
+    .checklist-item.checked .check-box-circle { background: var(--taupe-primary); color: var(--white); }
+    .checklist-item.checked .checklist-text { text-decoration: line-through; color: var(--text-muted); }
+
+    .detail-footer { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .nav-prev-next { display: flex; width: 100%; gap: 8px; }
+    .nav-pill-btn {
+      flex: 1; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--taupe-light);
+      background: var(--white); color: var(--taupe-dark); font-size: 12px; font-weight: 600; cursor: pointer;
     }
+    .page-indicator { font-family: var(--font-serif); font-size: 13px; font-weight: 600; color: var(--taupe-dark); }
 
-    .detail-card ul, .detail-card ol {
-      margin: 8px 0 0;
-      padding-left: 18px;
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--text-espresso); color: var(--white); padding: 11px 20px; border-radius: 999px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 999;
     }
-
-    .detail-card li { margin-bottom: 7px; }
-
-    .checklist {
-      list-style: none !important;
-      padding-left: 0 !important;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-cream);
-      cursor: pointer;
-    }
-
-    .check-row.done {
-      background: #edf7f2;
-      border-color: #b7dfd0;
-      text-decoration: line-through;
-      color: var(--success);
-    }
-
-    .call-link {
-      display: inline-block;
-      margin-top: 12px;
-      background: var(--taupe);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
-    }
-
-    [data-lang] { display: none; }
-    body.lang-ko [data-lang="ko"] { display: block; }
-    body.lang-en [data-lang="en"] { display: block; }
-    body.lang-cn [data-lang="cn"] { display: block; }
-    body.lang-jp [data-lang="jp"] { display: block; }
-    span[data-lang], button[data-lang] { display: none; }
-    body.lang-ko span[data-lang="ko"], body.lang-ko button[data-lang="ko"] { display: inline; }
-    body.lang-en span[data-lang="en"], body.lang-en button[data-lang="en"] { display: inline; }
-    body.lang-cn span[data-lang="cn"], body.lang-cn button[data-lang="cn"] { display: inline; }
-    body.lang-jp span[data-lang="jp"], body.lang-jp button[data-lang="jp"] { display: inline; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body class="lang-ko">
-  <div class="app-frame">
-    <nav class="lang-bar" aria-label="Language Selector">
-      <button type="button" class="lang-btn active" onclick="setLang('ko', this)">한국어</button>
-      <button type="button" class="lang-btn" onclick="setLang('en', this)">English</button>
-      <button type="button" class="lang-btn" onclick="setLang('cn', this)">中文</button>
-      <button type="button" class="lang-btn" onclick="setLang('jp', this)">日本語</button>
-    </nav>
+<body>
+  <div class="app-shell">
+    <div class="lang-bar" role="group" aria-label="Language Selector">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    </div>
 
     <main id="homeView" class="home-view">
       <div class="dear-guest">DEAR GUEST</div>
       <h1 class="welcome-title">WELCOME!</h1>
-      <div class="property-sub">
-        <span data-lang="ko">라온스테이 서면 · 편안한 휴식을 위한 가이드북</span>
-        <span data-lang="en">RAON STAY SEOMYEON · Guest Guidebook</span>
-        <span data-lang="cn">来恩住宿西面 · 舒适入住指南</span>
-        <span data-lang="jp">ラオンステイ西面 · ご滞在ガイド</span>
-      </div>
+      <div class="property-badge">RAON STAY SEOMYEON</div>
+      <p id="welcomeSubtitle" class="welcome-subtitle">편안한 휴식을 위한 숙박 이용 안내 가이드북</p>
 
-      <div class="hero-rect-box">
-        <img id="heroPhoto" src="./1795439305801.png" alt="라온스테이 서면 사진" />
-        <div id="heroFallback" class="img-fallback">
-          저장소 루트에 <strong>1795439305801.png</strong> 파일이 있는지 확인해 주세요.
+      <div class="hero-rect-wrapper">
+        <div class="hero-rect-frame" id="heroFrame">
+          <img id="heroImage" src="./1795439305801.png" alt="라온스테이 서면 공간 사진" />
+          <div class="hero-dots" id="heroDots">
+            <button type="button" class="hero-dot active" data-slide="0" aria-label="Photo 1"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Photo 2"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Photo 3"></button>
+          </div>
         </div>
       </div>
 
-      <div class="tap-guide">CLICK THE ICONS BELOW TO EXPLORE</div>
+      <p id="gridInstruction" class="grid-instruction">아래 아이콘을 눌러<br />숙소 이용 안내를 확인하세요!</p>
 
-      <div class="icon-grid">
-        <button type="button" class="icon-btn" onclick="openSection('checkin')">
-          <span class="icon-circle">🔑</span>
-          <span class="icon-label"><span data-lang="ko">체크인</span><span data-lang="en">Check-in</span><span data-lang="cn">入住</span><span data-lang="jp">チェックイン</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('wifi')">
-          <span class="icon-circle">📶</span>
-          <span class="icon-label"><span data-lang="ko">와이파이</span><span data-lang="en">Wi-Fi</span><span data-lang="cn">Wi-Fi</span><span data-lang="jp">Wi-Fi</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('hvac')">
-          <span class="icon-circle">❄️</span>
-          <span class="icon-label"><span data-lang="ko">냉난방기</span><span data-lang="en">A/C & Heat</span><span data-lang="cn">空调地暖</span><span data-lang="jp">冷暖房</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('microwave')">
-          <span class="icon-circle">🍽️</span>
-          <span class="icon-label"><span data-lang="ko">전자레인지</span><span data-lang="en">Microwave</span><span data-lang="cn">微波炉</span><span data-lang="jp">電子レンジ</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('kettle')">
-          <span class="icon-circle">☕</span>
-          <span class="icon-label"><span data-lang="ko">커피포트</span><span data-lang="en">Kettle</span><span data-lang="cn">电热水壶</span><span data-lang="jp">ケトル</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('footbath')">
-          <span class="icon-circle">♨️</span>
-          <span class="icon-label"><span data-lang="ko">족욕탕</span><span data-lang="en">Foot Bath</span><span data-lang="cn">泡脚池</span><span data-lang="jp">足湯</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('luggage')">
-          <span class="icon-circle">🧳</span>
-          <span class="icon-label"><span data-lang="ko">짐 보관</span><span data-lang="en">Luggage</span><span data-lang="cn">行李寄存</span><span data-lang="jp">荷物預かり</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('laundry')">
-          <span class="icon-circle">🧺</span>
-          <span class="icon-label"><span data-lang="ko">세탁/건조</span><span data-lang="en">Laundry</span><span data-lang="cn">洗衣烘干</span><span data-lang="jp">洗濯乾燥</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('water')">
-          <span class="icon-circle">💧</span>
-          <span class="icon-label"><span data-lang="ko">정수/생수</span><span data-lang="en">Water</span><span data-lang="cn">饮用水</span><span data-lang="jp">飲料水</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('amenities')">
-          <span class="icon-circle">🧴</span>
-          <span class="icon-label"><span data-lang="ko">수건/비품</span><span data-lang="en">Amenities</span><span data-lang="cn">备品</span><span data-lang="jp">備品</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('guide')">
-          <span class="icon-circle">🗺️</span>
-          <span class="icon-label"><span data-lang="ko">서면안내</span><span data-lang="en">Area</span><span data-lang="cn">周边</span><span data-lang="jp">周辺案内</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('rules')">
-          <span class="icon-circle">📋</span>
-          <span class="icon-label"><span data-lang="ko">이용규칙</span><span data-lang="en">Rules</span><span data-lang="cn">规则</span><span data-lang="jp">ルール</span></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="openSection('checkout')">
-          <span class="icon-circle">✅</span>
-          <span class="icon-label"><span data-lang="ko">체크아웃</span><span data-lang="en">Check-out</span><span data-lang="cn">退房</span><span data-lang="jp">退室</span></span>
-        </button>
-      </div>
+      <div id="iconGrid" class="icon-grid"></div>
 
-      <div class="mode-pills">
-        <button type="button" class="mode-pill-btn" onclick="openSection('tv')">TV 미러링</button>
-        <button type="button" class="mode-pill-btn" onclick="openSection('induction')">인덕션</button>
-        <button type="button" class="mode-pill-btn" onclick="openSection('checklist')">퇴실 체크리스트</button>
-      </div>
-
-      <div class="wifi-strip">
-        <div class="wifi-strip-row">
-          <span>Wi-Fi: <code>KT_GiGA_5G_FC7A</code></span>
-          <span>PW: <code id="wifi-pw">faef9kc703</code></span>
-        </div>
-        <button type="button" id="copy-wifi-btn" class="copy-mini-btn" onclick="copyWifi()">
-          <span data-lang="ko">📋 와이파이 비밀번호 복사</span>
-          <span data-lang="en">📋 Copy Wi-Fi Password</span>
-          <span data-lang="cn">📋 复制 Wi-Fi 密码</span>
-          <span data-lang="jp">📋 Wi-Fiパスワードをコピー</span>
-        </button>
-      </div>
-
-      <button type="button" class="contact-pill" onclick="openSection('contact')">CONTACT</button>
+      <a href="tel:+821025960645" class="pill-cta" id="homeContactBtn">
+        <span id="homeContactLabel">CONTACT</span>
+      </a>
+      <p id="homeClosingText" class="home-footer-note">라온스테이 서면에서 편안하고 행복한 여행 되시길 바랍니다.</p>
     </main>
 
-    <section id="detailView" class="detail-layout hidden">
-      <aside class="side-rail" aria-label="Quick Section Rail">
-        <button type="button" class="rail-btn" data-key="checkin" onclick="openSection('checkin')" title="체크인">🔑</button>
-        <button type="button" class="rail-btn" data-key="wifi" onclick="openSection('wifi')" title="와이파이">📶</button>
-        <button type="button" class="rail-btn" data-key="hvac" onclick="openSection('hvac')" title="냉난방기">❄️</button>
-        <button type="button" class="rail-btn" data-key="microwave" onclick="openSection('microwave')" title="전자레인지">🍽️</button>
-        <button type="button" class="rail-btn" data-key="kettle" onclick="openSection('kettle')" title="커피포트">☕</button>
-        <button type="button" class="rail-btn" data-key="footbath" onclick="openSection('footbath')" title="족욕탕">♨️</button>
-        <button type="button" class="rail-btn" data-key="luggage" onclick="openSection('luggage')" title="짐 보관">🧳</button>
-        <button type="button" class="rail-btn" data-key="laundry" onclick="openSection('laundry')" title="세탁/건조">🧺</button>
-        <button type="button" class="rail-btn" data-key="water" onclick="openSection('water')" title="정수/생수">💧</button>
-        <button type="button" class="rail-btn" data-key="amenities" onclick="openSection('amenities')" title="수건/비품">🧴</button>
-        <button type="button" class="rail-btn" data-key="guide" onclick="openSection('guide')" title="서면안내">🗺️</button>
-        <button type="button" class="rail-btn" data-key="rules" onclick="openSection('rules')" title="이용규칙">📋</button>
-        <button type="button" class="rail-btn" data-key="checkout" onclick="openSection('checkout')" title="체크아웃">✅</button>
-      </aside>
-
-      <div class="detail-content">
-        <div class="detail-header">
-          <h2 id="detailTitle" class="detail-title">GUIDE</h2>
-          <button type="button" class="home-back-btn" onclick="goHome()">HOME</button>
-        </div>
-        <div id="detailBody" class="detail-card"></div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const heroPhoto = document.getElementById('heroPhoto');
-    const heroFallback = document.getElementById('heroFallback');
-    heroPhoto.addEventListener('error', () => heroFallback.classList.add('show'));
-    heroPhoto.addEventListener('load', () => heroFallback.classList.remove('show'));
-
-    const CONTENT = {
-      ko: {
-        checkin: { title: 'CHECK-IN (16:00)', html: '<ul><li>입실은 오후 4:00부터 가능합니다.</li><li>도어락 비밀번호는 예약 메시지로 안내됩니다.</li></ul>' },
-        wifi: { title: 'WI-FI', html: '<ul><li>네트워크: <strong>KT_GiGA_5G_FC7A</strong></li><li>비밀번호: <strong>faef9kc703</strong></li></ul>' },
-        hvac: { title: 'A/C & HEATING', html: '<ul><li>계절에 맞춰 냉방·난방 모드를 선택해 주세요.</li><li>외출 시 전원을 꺼 주세요.</li></ul>' },
-        microwave: { title: 'MICROWAVE', html: '<ul><li>금속·호일 용기는 피하고 사용 후 내부를 닦아 주세요.</li></ul>' },
-        kettle: { title: 'COFFEE KETTLE', html: '<ul><li>물만 넣고 최대 수위선 이하로 사용해 주세요.</li></ul>' },
-        footbath: { title: 'FOOT BATH', html: '<ul><li>객실 족욕탕 이용 후 배수구 이물질을 정리해 주세요.</li></ul>' },
-        luggage: { title: 'LUGGAGE (1F / 3F)', html: '<ul><li>1층·3층 자물쇠 보관 구역을 이용하실 수 있습니다.</li></ul>' },
-        laundry: { title: 'LAUNDRY', html: '<ul><li>세제량과 건조 가능 소재를 확인해 주세요.</li></ul>' },
-        water: { title: 'WATER', html: '<ul><li>추가 생수가 필요하시면 메시지로 요청해 주세요.</li></ul>' },
-        amenities: { title: 'TOWELS & AMENITIES', html: '<ul><li>인원수에 맞춰 수건과 기본 비품이 준비됩니다.</li></ul>' },
-        guide: { title: 'SEOMYEON GUIDE', html: '<ul><li>지하철역·편의점·카페·맛집이 도보권에 있습니다.</li></ul>' },
-        rules: { title: 'HOUSE RULES', html: '<ul><li>실내 절대 금연 및 반려동물 동반 불가</li><li>밤 10시 이후 정숙을 부탁드립니다.</li></ul>' },
-        checkout: { title: 'CHECK-OUT (11:00)', html: '<ul><li>오전 11:00까지 퇴실해 주세요.</li><li>사용한 수건은 한곳에 모아 주세요.</li></ul>' },
-        tv: { title: 'TV MIRRORING', html: '<ol><li><strong>KT_GiGA_5G_FC7A</strong> 연결</li><li><strong>Google Home</strong>에서 <strong>TV</strong> 선택 후 화면 전송</li></ol>' },
-        induction: { title: 'INDUCTION', html: '<ul><li>인덕션 전용 용기만 사용해 주세요.</li></ul>' },
-        checklist: { title: 'CHECK-OUT LIST', html: '<ul class="checklist"><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>사용한 수건 정리</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>분리수거 및 음식물 정리</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>충전기·여권·짐 보관함 회수</span></li></ul>' },
-        contact: { title: 'CONTACT HOST', html: '<p>예약 플랫폼(에어비앤비·부킹닷컴·트립닷컴) 메시지로 문의해 주세요.</p><a class="call-link" href="tel:01000000000">호스트 연락처 확인</a>' }
-      },
-      en: {
-        checkin: { title: 'CHECK-IN (16:00)', html: '<ul><li>Check-in starts at 4:00 PM.</li></ul>' },
-        wifi: { title: 'WI-FI', html: '<ul><li>SSID: <strong>KT_GiGA_5G_FC7A</strong></li><li>PW: <strong>faef9kc703</strong></li></ul>' },
-        hvac: { title: 'A/C & HEATING', html: '<ul><li>Turn off when leaving.</li></ul>' },
-        microwave: { title: 'MICROWAVE', html: '<ul><li>No metal/foil. Clean spills after use.</li></ul>' },
-        kettle: { title: 'COFFEE KETTLE', html: '<ul><li>Water only; stay below max line.</li></ul>' },
-        footbath: { title: 'FOOT BATH', html: '<ul><li>Avoid heavy oils; clear drain after use.</li></ul>' },
-        luggage: { title: 'LUGGAGE (1F / 3F)', html: '<ul><li>1F & 3F padlock storage available.</li></ul>' },
-        laundry: { title: 'LAUNDRY', html: '<ul><li>Check care labels before use.</li></ul>' },
-        water: { title: 'WATER', html: '<ul><li>Message host for extra water.</li></ul>' },
-        amenities: { title: 'AMENITIES', html: '<ul><li>Prepared per guest count.</li></ul>' },
-        guide: { title: 'SEOMYEON GUIDE', html: '<ul><li>Subway, cafes, and shops nearby.</li></ul>' },
-        rules: { title: 'HOUSE RULES', html: '<ul><li>No smoking, no pets, quiet after 22:00.</li></ul>' },
-        checkout: { title: 'CHECK-OUT (11:00)', html: '<ul><li>Check out by 11:00 AM and gather towels.</li></ul>' },
-        tv: { title: 'TV MIRRORING', html: '<p>Cast via Google Home on KT_GiGA_5G_FC7A.</p>' },
-        induction: { title: 'INDUCTION', html: '<ul><li>Use induction-compatible cookware only.</li></ul>' },
-        checklist: { title: 'CHECK-OUT LIST', html: '<ul class="checklist"><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>Gather towels</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>Sort trash</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>Check passport & luggage</span></li></ul>' },
-        contact: { title: 'CONTACT HOST', html: '<p>Message us on your booking platform.</p>' }
-      },
-      cn: {
-        checkin: { title: 'CHECK-IN (16:00)', html: '<ul><li>16:00 起可办理入住。</li></ul>' },
-        wifi: { title: 'WI-FI', html: '<ul><li>Wi-Fi: <strong>KT_GiGA_5G_FC7A</strong> / 密码: <strong>faef9kc703</strong></li></ul>' },
-        hvac: { title: 'A/C & HEATING', html: '<ul><li>外出请关闭电源。</li></ul>' },
-        microwave: { title: 'MICROWAVE', html: '<ul><li>请勿放入金属器皿。</li></ul>' },
-        kettle: { title: 'COFFEE KETTLE', html: '<ul><li>仅限烧水。</li></ul>' },
-        footbath: { title: 'FOOT BATH', html: '<ul><li>请勿过量添加精油。</li></ul>' },
-        luggage: { title: 'LUGGAGE (1F / 3F)', html: '<ul><li>可使用1楼/3楼挂锁寄存区。</li></ul>' },
-        laundry: { title: 'LAUNDRY', html: '<ul><li>请按洗标使用。</li></ul>' },
-        water: { title: 'WATER', html: '<ul><li>如需饮用水请联系房东。</li></ul>' },
-        amenities: { title: 'AMENITIES', html: '<ul><li>按入住人数准备。</li></ul>' },
-        guide: { title: 'SEOMYEON GUIDE', html: '<ul><li>附近有地铁、咖啡馆和商店。</li></ul>' },
-        rules: { title: 'HOUSE RULES', html: '<ul><li>禁烟、禁宠、22:00后保持安静。</li></ul>' },
-        checkout: { title: 'CHECK-OUT (11:00)', html: '<ul><li>11:00 前退房并整理毛巾。</li></ul>' },
-        tv: { title: 'TV MIRRORING', html: '<p>连接 Wi-Fi 后通过 Google Home 投屏。</p>' },
-        induction: { title: 'INDUCTION', html: '<ul><li>仅限电磁炉适用锅具。</li></ul>' },
-        checklist: { title: 'CHECK-OUT LIST', html: '<ul class="checklist"><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>整理毛巾</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>分类垃圾</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>确认证件与行李</span></li></ul>' },
-        contact: { title: 'CONTACT HOST', html: '<p>请通过预订平台联系房东。</p>' }
-      },
-      jp: {
-        checkin: { title: 'CHECK-IN (16:00)', html: '<ul><li>16:00から入室可能です。</li></ul>' },
-        wifi: { title: 'WI-FI', html: '<ul><li>SSID: <strong>KT_GiGA_5G_FC7A</strong> / PW: <strong>faef9kc703</strong></li></ul>' },
-        hvac: { title: 'A/C & HEATING', html: '<ul><li>外出時は電源をお切りください。</li></ul>' },
-        microwave: { title: 'MICROWAVE', html: '<ul><li>金属類は入れないでください。</li></ul>' },
-        kettle: { title: 'COFFEE KETTLE', html: '<ul><li>お湯を沸かす専用です。</li></ul>' },
-        footbath: { title: 'FOOT BATH', html: '<ul><li>入浴剤・オイルの入れすぎにご注意ください。</li></ul>' },
-        luggage: { title: 'LUGGAGE (1F / 3F)', html: '<ul><li>1階・3階の保管エリアをご利用いただけます。</li></ul>' },
-        laundry: { title: 'LAUNDRY', html: '<ul><li>洗濯表示をご確認ください。</li></ul>' },
-        water: { title: 'WATER', html: '<ul><li>追加はお知らせください。</li></ul>' },
-        amenities: { title: 'AMENITIES', html: '<ul><li>人数分をご用意しています。</li></ul>' },
-        guide: { title: 'SEOMYEON GUIDE', html: '<ul><li>駅・カフェ・お店が近くにあります。</li></ul>' },
-        rules: { title: 'HOUSE RULES', html: '<ul><li>禁煙・ペット不可・22時以降静粛。</li></ul>' },
-        checkout: { title: 'CHECK-OUT (11:00)', html: '<ul><li>11:00までにご退室ください。</li></ul>' },
-        tv: { title: 'TV MIRRORING', html: '<p>Google Home から TV にキャストしてください。</p>' },
-        induction: { title: 'INDUCTION', html: '<ul><li>IH対応調理器具をご使用ください。</li></ul>' },
-        checklist: { title: 'CHECK-OUT LIST', html: '<ul class="checklist"><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>タオルをまとめる</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>ゴミの分別</span></li><li class="check-row" onclick="toggleRow(this)"><span>☐</span><span>荷物・貴重品確認</span></li></ul>' },
-        contact: { title: 'CONTACT HOST', html: '<p>予約サイトのメッセージでご連絡ください。</p>' }
-      }
-    };
-
-    let currentLang = 'ko';
-    let currentKey = 'checkin';
-
-    function setLang(lang, btn) {
-      currentLang = lang;
-      document.body.className = 'lang-' + lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (!document.getElementById('detailView').classList.contains('hidden')) {
-        renderDetail(currentKey);
-      }
-    }
-
-    function openSection(key) {
-      currentKey = key;
-      document.getElementById('homeView').classList.add('hidden');
-      document.getElementById('detailView').classList.remove('hidden');
-      renderDetail(key);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderDetail(key) {
-      const pack = CONTENT[currentLang] || CONTENT.ko;
-      const item = pack[key] || pack.checkin;
-      document.getElementById('detailTitle').textContent = item.title;
-      document.getElementById('detailBody').innerHTML = item.html;
-      document.querySelectorAll('.rail-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.key === key);
-      });
-    }
-
-    function goHome() {
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('homeView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleRow(el) {
-      el.classList.toggle('done');
-      const mark = el.querySelector('span');
-      if (mark) mark.textContent = el.classList.contains('done') ? '☑' : '☐';
-    }
-
-    function copyWifi() {
-      const pw = document.getElementById('wifi-pw').innerText;
-      const btn = document.getElementById('copy-wifi-btn');
-      navigator.clipboard.writeText(pw).then(() => {
-        const prev = btn.innerHTML;
-        btn.classList.add('copied');
-        btn.innerHTML = '✅ Copied (' + pw + ')';
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          btn.innerHTML = prev;
-        }, 2000);
-      }).catch(() => alert('Wi-Fi PW: ' + pw));
-    }
-  </script>
-</body>
-</html>
+    <section id="detailView" class="detail-view hidden" aria-live="polite">
+      <aside class="side-rail" id="sideRail" aria-label="Section Navigation"></aside>
+      <div class="detail-main">
+        <div>
+          <header class="detail-header">
+            <div id="detailStepTag" class="detail
