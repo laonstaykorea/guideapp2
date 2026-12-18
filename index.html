@@ -115,7 +115,7 @@
       margin-bottom: 16px;
     }
 
-    /* 사각형 원본 사진 프레임 (원형/타원 마스크 및 일러스트 필터 없음) */
+    /* 사각형 원본 사진 프레임 */
     .hero-rect-wrapper {
       width: 100%;
       max-width: 360px;
@@ -124,12 +124,13 @@
 
     .hero-rect-frame {
       width: 100%;
-      aspect-ratio: 3 / 4; /* 업로드 사진 세로 비율에 맞춤 (직각 원하면 border-radius: 0) */
+      aspect-ratio: 3 / 4;
       border-radius: 8px;
       overflow: hidden;
       border: 2px solid var(--white);
       box-shadow: var(--shadow-soft);
       background-color: var(--bg-card);
+      position: relative;
     }
 
     .hero-rect-frame img {
@@ -141,20 +142,38 @@
       filter: none;
     }
 
+    .img-error-note {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      background: var(--bg-card);
+      color: var(--text-espresso);
+      font-size: 12.5px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .img-error-note.show { display: flex; }
+
     .grid-instruction {
       font-family: var(--font-serif);
       font-size: 11.5px;
       letter-spacing: 0.14em;
       color: var(--taupe-dark);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
+    /* 전체 항목 그리드 (4열) */
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px 10px;
+      gap: 14px 10px;
       width: 100%;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
     .grid-item {
@@ -167,23 +186,43 @@
     }
 
     .circle-icon {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background-color: var(--taupe-primary);
       color: var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 7px;
-      font-size: 12px;
+      margin-bottom: 6px;
+      font-size: 11px;
       font-weight: 600;
     }
 
     .grid-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-espresso);
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .mode-pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--taupe-light);
+      background: var(--white);
+      color: var(--text-espresso);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .pill-cta {
@@ -201,10 +240,7 @@
       box-shadow: var(--shadow-btn);
     }
 
-    .detail-view {
-      padding: 20px;
-      flex: 1;
-    }
+    .detail-view { padding: 20px; flex: 1; }
 
     .guide-card {
       background: var(--white);
@@ -212,6 +248,16 @@
       padding: 18px;
       box-shadow: var(--shadow-soft);
       margin-bottom: 14px;
+    }
+
+    .guide-card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .guide-card li {
+      margin-bottom: 6px;
+      font-size: 13.5px;
     }
 
     .back-btn {
@@ -242,7 +288,11 @@
 
       <div class="hero-rect-wrapper">
         <div class="hero-rect-frame">
-          <img id="heroImg" src="./1795439308241.png" alt="라온스테이 한옥 인테리어 사진" />
+          <img id="heroImg" src="./1795439305801.png" alt="라온스테이 한옥 인테리어 사진" />
+          <div id="imgErrorNote" class="img-error-note">
+            <strong>사진을 불러오지 못했습니다.</strong>
+            <span>저장소 파일명 <code>1795439305801.png</code>와 Pages 배포 상태를 확인해 주세요.</span>
+          </div>
         </div>
       </div>
 
@@ -257,14 +307,56 @@
           <span class="circle-icon">WiFi</span>
           <span class="grid-label">와이파이</span>
         </button>
+        <button type="button" class="grid-item" data-section="hvac">
+          <span class="circle-icon">AC/HEAT</span>
+          <span class="grid-label">냉난방기</span>
+        </button>
+        <button type="button" class="grid-item" data-section="microwave">
+          <span class="circle-icon">MW</span>
+          <span class="grid-label">전자레인지</span>
+        </button>
+        <button type="button" class="grid-item" data-section="kettle">
+          <span class="circle-icon">POT</span>
+          <span class="grid-label">커피포트</span>
+        </button>
+        <button type="button" class="grid-item" data-section="footbath">
+          <span class="circle-icon">SPA</span>
+          <span class="grid-label">족욕탕</span>
+        </button>
+        <button type="button" class="grid-item" data-section="luggage">
+          <span class="circle-icon">BAG</span>
+          <span class="grid-label">짐 보관</span>
+        </button>
+        <button type="button" class="grid-item" data-section="laundry">
+          <span class="circle-icon">WASH</span>
+          <span class="grid-label">세탁/건조</span>
+        </button>
+        <button type="button" class="grid-item" data-section="water">
+          <span class="circle-icon">WATER</span>
+          <span class="grid-label">정수/생수</span>
+        </button>
+        <button type="button" class="grid-item" data-section="amenities">
+          <span class="circle-icon">SET</span>
+          <span class="grid-label">수건/비품</span>
+        </button>
+        <button type="button" class="grid-item" data-section="guide">
+          <span class="circle-icon">MAP</span>
+          <span class="grid-label">서면안내</span>
+        </button>
         <button type="button" class="grid-item" data-section="rules">
-          <span class="circle-icon">Rule</span>
+          <span class="circle-icon">RULE</span>
           <span class="grid-label">이용규칙</span>
         </button>
         <button type="button" class="grid-item" data-section="checkout">
           <span class="circle-icon">OUT</span>
           <span class="grid-label">체크아웃</span>
         </button>
+      </div>
+
+      <div class="mode-pills">
+        <button type="button" class="mode-pill-btn" data-section="checklist">체크리스트</button>
+        <button type="button" class="mode-pill-btn" data-section="faq">자주 묻는 질문</button>
+        <button type="button" class="mode-pill-btn" data-section="review">리뷰/안내</button>
       </div>
 
       <button type="button" class="pill-cta" id="contactBtn">CONTACT</button>
@@ -274,108 +366,103 @@
       <div class="guide-card">
         <h2 id="detailTitle" style="margin-bottom: 8px;">안내</h2>
         <p id="detailBody">상세 안내 내용</p>
+        <ul id="detailList"></ul>
       </div>
       <button type="button" class="back-btn" id="backHomeBtn">홈으로 돌아가기</button>
     </section>
   </div>
 
   <script>
-    const HERO_IMAGE = './1795439308241.png';
+    const HERO_IMAGE = './1795439305801.png';
 
     const I18N = {
       ko: {
         subtitle: '편안한 휴식을 위한 숙박 이용 안내 가이드북',
-        labels: ['체크인', '와이파이', '이용규칙', '체크아웃'],
+        labels: [
+          '체크인', '와이파이', '냉난방기', '전자레인지',
+          '커피포트', '족욕탕', '짐 보관', '세탁/건조',
+          '정수/생수', '수건/비품', '서면안내', '이용규칙', '체크아웃'
+        ],
         sections: {
-          checkin: { title: '체크인 안내', body: '체크인은 16:00부터 가능합니다.' },
-          wifi: { title: '와이파이 안내', body: '객실 내 안내 카드의 네트워크 이름과 비밀번호를 확인해 주세요.' },
-          rules: { title: '이용규칙', body: '실내 흡연 및 반려동물 동반은 금지되어 있습니다.' },
-          checkout: { title: '체크아웃 안내', body: '체크아웃은 11:00까지이며 수건 정리 후 퇴실해 주세요.' },
-          contact: { title: '문의하기', body: '호스트에게 메시지로 문의해 주세요.' }
-        }
-      },
-      en: {
-        subtitle: 'Your guide for a comfortable stay',
-        labels: ['Check-in', 'Wi-Fi', 'Rules', 'Check-out'],
-        sections: {
-          checkin: { title: 'Check-in', body: 'Check-in starts at 16:00.' },
-          wifi: { title: 'Wi-Fi', body: 'Please check the network name and password on the room card.' },
-          rules: { title: 'House Rules', body: 'Indoor smoking and pets are not allowed.' },
-          checkout: { title: 'Check-out', body: 'Check-out is by 11:00. Please gather used towels.' },
-          contact: { title: 'Contact', body: 'Message the host for assistance.' }
-        }
-      },
-      zh: {
-        subtitle: '舒适入住指南',
-        labels: ['入住', 'Wi-Fi', '规则', '退房'],
-        sections: {
-          checkin: { title: '入住指南', body: '16:00 起可办理入住。' },
-          wifi: { title: 'Wi-Fi', body: '请查看房内卡片上的网络名称和密码。' },
-          rules: { title: '入住规则', body: '禁止室内吸烟及携带宠物。' },
-          checkout: { title: '退房指南', body: '请在 11:00 前退房并整理毛巾。' },
-          contact: { title: '联系房东', body: '请通过消息联系房东。' }
-        }
-      },
-      ja: {
-        subtitle: '快適なご滞在のためのご案内',
-        labels: ['チェックイン', 'Wi-Fi', 'ルール', 'チェックアウト'],
-        sections: {
-          checkin: { title: 'チェックイン', body: 'チェックインは16:00からです。' },
-          wifi: { title: 'Wi-Fi', body: '室内の案内カードでネットワーク名とパスワードをご確認ください。' },
-          rules: { title: '利用ルール', body: '室内禁煙・ペット不可となります。' },
-          checkout: { title: 'チェックアウト', body: 'チェックアウトは11:00までです。タオルをおまとめください。' },
-          contact: { title: 'お問い合わせ', body: 'メッセージでホストへご連絡ください。' }
-        }
-      }
-    };
-
-    let currentLang = 'ko';
-    const heroImg = document.getElementById('heroImg');
-    const homeView = document.getElementById('homeView');
-    const detailView = document.getElementById('detailView');
-    const detailTitle = document.getElementById('detailTitle');
-    const detailBody = document.getElementById('detailBody');
-    const welcomeSubtitle = document.getElementById('welcomeSubtitle');
-
-    heroImg.src = HERO_IMAGE;
-
-    function applyLang(lang) {
-      currentLang = lang;
-      const pack = I18N[lang] || I18N.ko;
-      welcomeSubtitle.textContent = pack.subtitle;
-      const labelEls = document.querySelectorAll('.grid-label');
-      pack.labels.forEach((txt, i) => {
-        if (labelEls[i]) labelEls[i].textContent = txt;
-      });
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-    }
-
-    function openSection(key) {
-      const pack = I18N[currentLang] || I18N.ko;
-      const data = pack.sections[key] || pack.sections.checkin;
-      detailTitle.textContent = data.title;
-      detailBody.textContent = data.body;
-      homeView.classList.add('hidden');
-      detailView.classList.remove('hidden');
-    }
-
-    document.querySelectorAll('.grid-item').forEach((btn) => {
-      btn.addEventListener('click', () => openSection(btn.dataset.section));
-    });
-
-    document.getElementById('contactBtn').addEventListener('click', () => openSection('contact'));
-    document.getElementById('backHomeBtn').addEventListener('click', () => {
-      detailView.classList.add('hidden');
-      homeView.classList.remove('hidden');
-    });
-
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
-    });
-
-    applyLang('ko');
-  </script>
-</body>
-</html>
+          checkin: {
+            title: '체크인 안내 (16:00)',
+            body: '입실 시간은 오후 4시부터입니다.',
+            items: ['도어락 비밀번호는 예약 메시지로 안내됩니다.', '퇴실 시 문단속을 꼭 확인해 주세요.']
+          },
+          wifi: {
+            title: '와이파이 안내',
+            body: '객실 내 안내 카드의 네트워크 이름과 비밀번호를 확인해 주세요.',
+            items: ['연결이 불안정할 경우 공유기 전원을 10초간 껐다 켜 주세요.']
+          },
+          hvac: {
+            title: '냉난방기 사용법',
+            body: '계절에 맞춰 냉방·난방 모드를 선택해 주세요.',
+            items: ['외출 시에는 반드시 전원을 꺼 주세요.', '필터 청소나 온도 조절 문의는 호스트 메시지로 연락해 주세요.']
+          },
+          microwave: {
+            title: '전자레인지 사용법',
+            body: '간편식 및 음료 데우기가 가능합니다.',
+            items: ['금속 용기·호일·밀봉 용기는 사용을 피해 주세요.', '사용 후 내부를 깔끔하게 닦아 주세요.']
+          },
+          kettle: {
+            title: '커피포트(전기포트) 사용법',
+            body: '차·커피·컵라면용 온수를 끓일 수 있습니다.',
+            items: ['반드시 물만 넣고 사용해 주세요(조리·재료 투입 금지).', '최대 수위선을 넘지 말고 사용 후 전원을 확인해 주세요.']
+          },
+          footbath: {
+            title: '객실 족욕탕 이용',
+            body: '따뜻한 물로 피로를 풀 수 있는 객실 족욕 공간입니다.',
+            items: ['입욕제/오일 과다 사용은 삼가 주세요.', '사용 후 배수구 이물질을 정리해 주세요.']
+          },
+          luggage: {
+            title: '수하물 보관 (1층·3층)',
+            body: '체크인 전·후 자물쇠 보관 구역을 이용하실 수 있습니다.',
+            items: ['귀중품과 현금, 노트북은 직접 휴대해 주세요.', '보관 종료 후 자물쇠 잠금 상태를 확인해 주세요.']
+          },
+          laundry: {
+            title: '세탁/건조 안내',
+            body: '장기 투숙 시 의류 관리가 가능합니다.',
+            items: ['세제 투입량과 건조 가능 소재를 확인해 주세요.']
+          },
+          water: {
+            title: '정수기/생수 안내',
+            body: '제공되는 식수 및 정수기를 이용해 주세요.',
+            items: ['추가 생수가 필요하시면 메시지로 알려 주세요.']
+          },
+          amenities: {
+            title: '수건/비품 안내',
+            body: '인원수에 맞춰 수건과 기본 어메니티가 준비됩니다.',
+            items: ['추가 수건 요청은 호스트 메시지로 문의해 주세요.']
+          },
+          guide: {
+            title: '서면 주변 안내',
+            body: '도보 이동이 편리한 서면 중심가 위치입니다.',
+            items: ['지하철역·편의점·카페·맛집이 가까이 있습니다.']
+          },
+          rules: {
+            title: '이용규칙',
+            body: '쾌적한 투숙을 위해 아래 규칙을 지켜 주세요.',
+            items: ['실내 절대 금연입니다.', '반려동물 동반은 불가합니다.', '밤 10시 이후 정숙을 부탁드립니다.']
+          },
+          checkout: {
+            title: '체크아웃 안내 (11:00)',
+            body: '퇴실 시간은 오전 11시까지입니다.',
+            items: ['사용한 수건은 한곳에 모아 주세요.', '분리수거 및 음식물 정리를 부탁드립니다.']
+          },
+          checklist: {
+            title: '퇴실 전 체크리스트',
+            body: '빠뜨린 물건이 없는지 확인해 주세요.',
+            items: ['여권/신분증, 충전기, 화장품 파우치', '1층·3층 짐 보관함 물품 회수']
+          },
+          faq: {
+            title: '자주 묻는 질문 (FAQ)',
+            body: '얼리 체크인·레이트 체크아웃은 당일 객실 상황에 따라 달라집니다.',
+            items: ['가전/비품 문의는 예약 플랫폼 메시지로 보내 주세요.']
+          },
+          review: {
+            title: '투숙 후기 안내',
+            body: '라온스테이 서면에서의 시간이 즐거우셨다면 소중한 후기를 남겨 주세요.',
+            items: ['불편 사항이 있었다면 체크아웃 전 먼저 말씀해 주세요.']
+          },
+          contact: {
+            title: '호
