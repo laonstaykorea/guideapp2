@@ -16,7 +16,6 @@
       --taupe-light: #D5C6B3;
       --text-espresso: #43372E;
       --text-muted: #7B6A5B;
-      --text-light: #9B8A7B;
       --white: #FFFFFF;
       --font-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -116,23 +115,21 @@
       margin-bottom: 16px;
     }
 
-    /* 사각형 사진 프레임 (원형/타원 마스크 제거) */
+    /* 사각형 원본 사진 프레임 (원형/타원 마스크 및 일러스트 필터 없음) */
     .hero-rect-wrapper {
       width: 100%;
       max-width: 360px;
       margin: 0 auto 18px;
-      position: relative;
     }
 
     .hero-rect-frame {
       width: 100%;
-      aspect-ratio: 4 / 3; /* 사진 비율에 맞게 16 / 10 또는 1 / 1로 조정 가능 */
-      border-radius: 10px; /* 완전 직각을 원하면 0 */
+      aspect-ratio: 3 / 4; /* 업로드 사진 세로 비율에 맞춤 (직각 원하면 border-radius: 0) */
+      border-radius: 8px;
       overflow: hidden;
       border: 2px solid var(--white);
       box-shadow: var(--shadow-soft);
       background-color: var(--bg-card);
-      position: relative;
     }
 
     .hero-rect-frame img {
@@ -142,33 +139,6 @@
       object-position: center;
       display: block;
       filter: none;
-    }
-
-    .hero-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      background: rgba(67, 55, 46, 0.4);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.6);
-      border: none;
-      cursor: pointer;
-    }
-
-    .hero-dot.active {
-      background: var(--white);
-      width: 14px;
-      border-radius: 999px;
     }
 
     .grid-instruction {
@@ -206,6 +176,8 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .grid-label {
@@ -270,8 +242,7 @@
 
       <div class="hero-rect-wrapper">
         <div class="hero-rect-frame">
-          <img id="heroImg" src="./photo1.jpg" alt="라온스테이 서면 객실 사진" />
-          <div id="heroDots" class="hero-dots" aria-label="사진 전환"></div>
+          <img id="heroImg" src="./1795439308241.png" alt="라온스테이 한옥 인테리어 사진" />
         </div>
       </div>
 
@@ -302,53 +273,88 @@
     <section id="detailView" class="detail-view hidden">
       <div class="guide-card">
         <h2 id="detailTitle" style="margin-bottom: 8px;">안내</h2>
-        <p id="detailBody">기존 index.html의 상세 섹션 데이터를 여기에 연결해 사용하세요.</p>
+        <p id="detailBody">상세 안내 내용</p>
       </div>
       <button type="button" class="back-btn" id="backHomeBtn">홈으로 돌아가기</button>
     </section>
   </div>
 
   <script>
-    // 업로드한 원본 사진 경로로 교체하세요.
-    const HERO_IMAGES = [
-      './photo1.jpg',
-      './photo2.jpg',
-      './photo3.jpg'
-    ];
+    const HERO_IMAGE = './1795439308241.png';
 
-    const SECTIONS = {
-      checkin: { title: '체크인 안내', body: '체크인은 16:00부터 가능합니다.' },
-      wifi: { title: '와이파이 안내', body: '객실 내 안내 카드의 네트워크 이름과 비밀번호를 확인해 주세요.' },
-      rules: { title: '이용규칙', body: '실내 흡연 및 반려동물 동반은 금지되어 있습니다.' },
-      checkout: { title: '체크아웃 안내', body: '체크아웃은 11:00까지이며 수건 정리 후 퇴실해 주세요.' },
-      contact: { title: '문의하기', body: '호스트에게 메시지로 문의해 주세요.' }
+    const I18N = {
+      ko: {
+        subtitle: '편안한 휴식을 위한 숙박 이용 안내 가이드북',
+        labels: ['체크인', '와이파이', '이용규칙', '체크아웃'],
+        sections: {
+          checkin: { title: '체크인 안내', body: '체크인은 16:00부터 가능합니다.' },
+          wifi: { title: '와이파이 안내', body: '객실 내 안내 카드의 네트워크 이름과 비밀번호를 확인해 주세요.' },
+          rules: { title: '이용규칙', body: '실내 흡연 및 반려동물 동반은 금지되어 있습니다.' },
+          checkout: { title: '체크아웃 안내', body: '체크아웃은 11:00까지이며 수건 정리 후 퇴실해 주세요.' },
+          contact: { title: '문의하기', body: '호스트에게 메시지로 문의해 주세요.' }
+        }
+      },
+      en: {
+        subtitle: 'Your guide for a comfortable stay',
+        labels: ['Check-in', 'Wi-Fi', 'Rules', 'Check-out'],
+        sections: {
+          checkin: { title: 'Check-in', body: 'Check-in starts at 16:00.' },
+          wifi: { title: 'Wi-Fi', body: 'Please check the network name and password on the room card.' },
+          rules: { title: 'House Rules', body: 'Indoor smoking and pets are not allowed.' },
+          checkout: { title: 'Check-out', body: 'Check-out is by 11:00. Please gather used towels.' },
+          contact: { title: 'Contact', body: 'Message the host for assistance.' }
+        }
+      },
+      zh: {
+        subtitle: '舒适入住指南',
+        labels: ['入住', 'Wi-Fi', '规则', '退房'],
+        sections: {
+          checkin: { title: '入住指南', body: '16:00 起可办理入住。' },
+          wifi: { title: 'Wi-Fi', body: '请查看房内卡片上的网络名称和密码。' },
+          rules: { title: '入住规则', body: '禁止室内吸烟及携带宠物。' },
+          checkout: { title: '退房指南', body: '请在 11:00 前退房并整理毛巾。' },
+          contact: { title: '联系房东', body: '请通过消息联系房东。' }
+        }
+      },
+      ja: {
+        subtitle: '快適なご滞在のためのご案内',
+        labels: ['チェックイン', 'Wi-Fi', 'ルール', 'チェックアウト'],
+        sections: {
+          checkin: { title: 'チェックイン', body: 'チェックインは16:00からです。' },
+          wifi: { title: 'Wi-Fi', body: '室内の案内カードでネットワーク名とパスワードをご確認ください。' },
+          rules: { title: '利用ルール', body: '室内禁煙・ペット不可となります。' },
+          checkout: { title: 'チェックアウト', body: 'チェックアウトは11:00までです。タオルをおまとめください。' },
+          contact: { title: 'お問い合わせ', body: 'メッセージでホストへご連絡ください。' }
+        }
+      }
     };
 
-    let currentHeroIndex = 0;
+    let currentLang = 'ko';
     const heroImg = document.getElementById('heroImg');
-    const heroDots = document.getElementById('heroDots');
     const homeView = document.getElementById('homeView');
     const detailView = document.getElementById('detailView');
     const detailTitle = document.getElementById('detailTitle');
     const detailBody = document.getElementById('detailBody');
+    const welcomeSubtitle = document.getElementById('welcomeSubtitle');
 
-    function renderHero() {
-      heroImg.src = HERO_IMAGES[currentHeroIndex];
-      heroDots.innerHTML = '';
-      HERO_IMAGES.forEach((_, idx) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'hero-dot' + (idx === currentHeroIndex ? ' active' : '');
-        dot.addEventListener('click', () => {
-          currentHeroIndex = idx;
-          renderHero();
-        });
-        heroDots.appendChild(dot);
+    heroImg.src = HERO_IMAGE;
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const pack = I18N[lang] || I18N.ko;
+      welcomeSubtitle.textContent = pack.subtitle;
+      const labelEls = document.querySelectorAll('.grid-label');
+      pack.labels.forEach((txt, i) => {
+        if (labelEls[i]) labelEls[i].textContent = txt;
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
       });
     }
 
     function openSection(key) {
-      const data = SECTIONS[key] || SECTIONS.checkin;
+      const pack = I18N[currentLang] || I18N.ko;
+      const data = pack.sections[key] || pack.sections.checkin;
       detailTitle.textContent = data.title;
       detailBody.textContent = data.body;
       homeView.classList.add('hidden');
@@ -366,13 +372,10 @@
     });
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
     });
 
-    renderHero();
+    applyLang('ko');
   </script>
 </body>
 </html>
