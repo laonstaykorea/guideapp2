@@ -1,0 +1,1865 @@
+!DOCTYPE html<>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>라온스테이 서면 | Guest Guidebook</title>
+  <!-- Editorial Serif & Clean Multilingual Sans-Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & CREAM LINEN THEME (Matching Reference Digital Welcome Book)
+       ========================================================================== */
+    :root {
+      --bg-cream: #F8F5F0;
+      --bg-paper: #FAF7F2;
+      --bg-card: #EFE9E0;
+      --bg-card-inner: #F6F2EB;
+      --taupe-primary: #A68B6D;
+      --taupe-dark: #8A7054;
+      --taupe-light: #D5C6B3;
+      --taupe-soft: #E5DDD0;
+      --text-espresso: #43372E;
+      --text-muted: #7B6A5B;
+      --text-light: #9B8A7B;
+      --white: #FFFFFF;
+      --danger-soft: #FDF3F0;
+      --danger-border: #D9A79C;
+      --danger-text: #9E4738;
+      --font-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-soft: 0 8px 24px rgba(105, 84, 62, 0.08);
+      --shadow-btn: 0 4px 12px rgba(140, 114, 88, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #EDE7DD;
+      color: var(--text-espresso);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle linen paper grain background */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(rgba(166, 139, 109, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(138, 112, 84, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(67, 55, 46, 0.09);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       LANGUAGE SELECTOR BAR (Compact & Touch Friendly)
+       ========================================================================== */
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 16px 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--taupe-light);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--taupe-primary);
+      border-color: var(--taupe-primary);
+      color: var(--white);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(166, 139, 109, 0.28);
+    }
+
+    /* ==========================================================================
+       VIEW 1: HOME WELCOME SCREEN (Matches Left Phone Mockup)
+       ========================================================================== */
+    .home-view {
+      padding: 10px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .home-view.hidden,
+    .detail-view.hidden {
+      display: none;
+    }
+
+    .dear-guest {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--taupe-dark);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .welcome-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 9.5vw, 44px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--taupe-dark);
+      line-height: 1.15;
+      margin: 4px 0 4px;
+    }
+
+    .property-badge {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .welcome-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    /* Organic Oval Hero Photo Frame (Matches Mockup Oval Mask) */
+    .hero-oval-wrapper {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+
+    .hero-oval-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10.2;
+      border-radius: 50% / 44%;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(166, 139, 109, 0.25);
+      background-color: var(--bg-card);
+      position: relative;
+    }
+
+    .hero-oval-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Photo switcher dots inside bottom of oval frame */
+    .hero-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(67, 55, 46, 0.36);
+      backdrop-filter: blur(4px);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hero-dot.active {
+      background: var(--white);
+      width: 14px;
+      border-radius: 999px;
+    }
+
+    .grid-instruction {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--taupe-dark);
+      text-transform: uppercase;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      max-width: 290px;
+      word-break: keep-all;
+    }
+
+    /* 4-Column Circular Taupe Icon Grid (Exact Reference Layout) */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 10px;
+      width: 100%;
+      margin-bottom: 26px;
+    }
+
+    .grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.18s ease;
+    }
+
+    .grid-item:active {
+      transform: scale(0.94);
+    }
+
+    .circle-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(138, 112, 84, 0.2);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      margin-bottom: 7px;
+    }
+
+    .grid-item:hover .circle-icon {
+      background-color: var(--taupe-dark);
+    }
+
+    .circle-icon svg {
+      width: 27px;
+      height: 27px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .grid-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-espresso);
+      line-height: 1.25;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    /* Bottom Pill CTA Button (Matches Mockup CONTACT Pill) */
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 270px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-cta:active {
+      transform: scale(0.97);
+      background-color: var(--taupe-dark);
+    }
+
+    .home-footer-note {
+      margin-top: 22px;
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       VIEW 2: DETAIL SUB-PAGES WITH LEFT VERTICAL ICON SIDEBAR
+       (Matches Right 3 Phone Mockups)
+       ========================================================================== */
+    .detail-view {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 46px);
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Left Vertical Icon Rail */
+    .side-rail {
+      width: 54px;
+      flex-shrink: 0;
+      padding: 10px 6px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border-right: 1px solid rgba(166, 139, 109, 0.2);
+      background: rgba(239, 233, 224, 0.45);
+    }
+
+    .rail-home-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--taupe-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.2s ease;
+    }
+
+    .rail-home-btn:active {
+      background: var(--taupe-soft);
+    }
+
+    .rail-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .rail-icon-btn.active {
+      background-color: var(--text-espresso);
+      opacity: 1;
+      transform: scale(1.08);
+      box-shadow: 0 3px 8px rgba(67, 55, 46, 0.25);
+    }
+
+    .rail-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Main Content Panel on Right of Sidebar */
+    .detail-main {
+      flex: 1;
+      padding: 12px 18px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    .detail-header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(166, 139, 109, 0.25);
+    }
+
+    .detail-step-tag {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--taupe-primary);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .detail-serif-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--taupe-dark);
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .detail-local-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      margin-top: 4px;
+    }
+
+    /* Content Cards */
+    .guide-card {
+      background-color: var(--white);
+      border: 1px solid rgba(166, 139, 109, 0.25);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+    }
+
+    .guide-card-cream {
+      background-color: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .wifi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-cream);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(166, 139, 109, 0.2);
+    }
+
+    .wifi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .wifi-value {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      letter-spacing: 0.03em;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 6px;
+      box-shadow: var(--shadow-btn);
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:active {
+      background-color: var(--taupe-dark);
+      transform: scale(0.98);
+    }
+
+    /* Step List Styling */
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-espresso);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--taupe-primary);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .bullet-dot {
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--taupe-primary);
+      margin-top: 8px;
+    }
+
+    .highlight-badge {
+      display: inline-block;
+      background: var(--bg-card);
+      color: var(--taupe-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(166, 139, 109, 0.28);
+    }
+
+    /* A/C 3-Button Visual Diagram */
+    .ac-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ac-btn-box {
+      background: var(--bg-cream);
+      border: 1px solid rgba(166, 139, 109, 0.3);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .ac-btn-num {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      border-radius: 50%;
+      background: var(--taupe-primary);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ac-btn-icon {
+      font-size: 16px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .ac-btn-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-espresso);
+      line-height: 1.25;
+    }
+
+    /* Warning Box */
+    .warning-box {
+      background-color: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-top: 12px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .tip-box {
+      background-color: var(--bg-card);
+      border-left: 3px solid var(--taupe-primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* Interactive Check-out Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-cream);
+      border: 1px solid rgba(166, 139, 109, 0.28);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .checklist-item.checked {
+      background: #EFE9E0;
+      border-color: var(--taupe-primary);
+    }
+
+    .check-box-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--taupe-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--white);
+      transition: all 0.2s ease;
+    }
+
+    .checklist-item.checked .check-box-circle {
+      background: var(--taupe-primary);
+      color: var(--white);
+    }
+
+    .checklist-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-espresso);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .checklist-item.checked .checklist-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Detail Bottom Navigation & Page Number (Matches Mockup Bottom Area) */
+    .detail-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .nav-prev-next {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--taupe-light);
+      background: var(--white);
+      color: var(--taupe-dark);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill-btn:active {
+      background: var(--bg-card);
+    }
+
+    .page-indicator {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--taupe-dark);
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-espresso);
+      color: var(--white);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Language Switcher -->
+    <div class="lang-bar" role="group" aria-label="Language Selector">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    </div>
+
+    <!-- =====================================================================
+         HOME VIEW (Matches Reference Left Phone Mockup)
+         ===================================================================== -->
+    <main id="homeView" class="home-view">
+      <div class="dear-guest">DEAR GUEST</div>
+      <h1 class="welcome-title">WELCOME!</h1>
+      <div class="property-badge">RAON STAY SEOMYEON</div>
+      <p id="welcomeSubtitle" class="welcome-subtitle">편안한 휴식을 위한 숙박 이용 안내 가이드북</p>
+
+      <!-- Organic Oval Hero Photo Frame -->
+      <div class="hero-oval-wrapper">
+        <div class="hero-oval-frame" id="heroFrame">
+          <!--
+            [이미지 교체 안내]
+            GitHub 저장소(guide-app)에 첨부하신 사진 파일을 'hero.jpg' (또는 hero1.jpg, hero2.jpg, hero3.jpg)로
+            업로드하시면 아래 이미지가 자동으로 표시됩니다. 파일이 없을 경우 내장된 한옥 스테이 감성 일러스트가 자동 표시됩니다.
+          -->
+          <img id="heroImage" src="./hero.jpg" alt="라온스테이 서면 공간 사진" />
+          <div class="hero-dots" id="heroDots" aria-label="Photo Gallery Switcher">
+            <button type="button" class="hero-dot active" data-slide="0" aria-label="Photo 1"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Photo 2"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Photo 3"></button>
+          </div>
+        </div>
+      </div>
+
+      <p id="gridInstruction" class="grid-instruction">CLICK THE ICONS BELOW<br />TO KNOW YOUR HOUSE!</p>
+
+      <!-- 4-Column Circular Taupe Icon Grid (All 12 Sections) -->
+      <div id="iconGrid" class="icon-grid"></div>
+
+      <!-- Bottom Rounded Taupe Contact Button -->
+      <a href="tel:+821025960645" class="pill-cta" id="homeContactBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span id="homeContactLabel">CONTACT</span>
+      </a>
+
+      <p id="homeClosingText" class="home-footer-note">Thank You &amp; Have a Nice Stay! · +82 10-2596-0645</p>
+    </main>
+
+    <!-- =====================================================================
+         DETAIL VIEW (Matches Reference Right Phone Mockups with Left Icon Rail)
+         ===================================================================== -->
+    <section id="detailView" class="detail-view hidden" aria-live="polite">
+      <!-- Left Vertical Navigation Sidebar -->
+      <aside class="side-rail" id="sideRail" aria-label="Section Navigation"></aside>
+
+      <!-- Right Editorial Content Column -->
+      <div class="detail-main">
+        <div>
+          <header class="detail-header">
+            <div id="detailStepTag" class="detail-step-tag">WIFI ZONE</div>
+            <h2 id="detailSerifTitle" class="detail-serif-title">WI-FI</h2>
+            <p id="detailLocalTitle" class="detail-local-title">와이파이 연결 안내</p>
+          </header>
+
+          <div id="detailBody"></div>
+        </div>
+
+        <footer class="detail-footer">
+          <div class="nav-prev-next">
+            <button type="button" class="nav-pill-btn" id="prevSectionBtn">← PREV</button>
+            <button type="button" class="nav-pill-btn" id="backHomeBtn">HOME</button>
+            <button type="button" class="nav-pill-btn" id="nextSectionBtn">NEXT →</button>
+          </div>
+          <a href="tel:+821025960645" class="pill-cta" style="max-width: 100%; font-size: 12px; padding: 11px 16px;">
+            <span id="detailContactLabel">호스트 긴급 연락 (+82 10-2596-0645)</span>
+          </a>
+          <div id="pageIndicator" class="page-indicator">1 / 12</div>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. HERO PHOTO GALLERY (Supports local GitHub photos + Warm SVG Fallback)
+         ====================================================================== */
+      // Clean warm Hanok & Bedroom architectural fallback illustrations (zero external dependencies)
+      const fallbackArtworks = [
+        // Slide 1: Hanok Tea Lounge & Moon Wall Lamp (Matches attached photos 1, 2, 5, 7)
+        "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EFE6D8"/>
+                <stop offset="100%" stop-color="#DFCBB2"/>
+              </linearGradient>
+              <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFDF8"/>
+                <stop offset="70%" stop-color="#F7E4C4"/>
+                <stop offset="100%" stop-color="#E5C596"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#wall)"/>
+            <!-- Traditional Korean Lattice Door -->
+            <rect x="70" y="70" width="210" height="330" fill="#D59B5A" stroke="#8C5828" stroke-width="6"/>
+            <g stroke="#8C5828" stroke-width="3" fill="#F6EAD7" opacity="0.88">
+              <rect x="86" y="88" width="80" height="294"/>
+              <rect x="184" y="88" width="80" height="294"/>
+            </g>
+            <g stroke="#9E6633" stroke-width="2">
+              <line x1="86" y1="145" x2="264" y2="145"/>
+              <line x1="86" y1="205" x2="264" y2="205"/>
+              <line x1="86" y1="265" x2="264" y2="265"/>
+              <line x1="86" y1="325" x2="264" y2="325"/>
+              <line x1="126" y1="88" x2="126" y2="382"/>
+              <line x1="224" y1="88" x2="224" y2="382"/>
+            </g>
+            <!-- Glowing Full Moon Light -->
+            <circle cx="510" cy="210" r="88" fill="url(#moon)"/>
+            <!-- Wooden Maru Floor -->
+            <polygon points="40,400 760,400 790,465 10,465" fill="#B57E4C"/>
+            <rect x="10" y="465" width="780" height="35" fill="#8D5D34"/>
+            <!-- Low Tea Table & Cushions -->
+            <ellipse cx="370" cy="405" rx="54" ry="14" fill="#635B54"/>
+            <ellipse cx="620" cy="405" rx="54" ry="14" fill="#635B54"/>
+            <rect x="445" y="368" width="110" height="12" rx="4" fill="#9E6633"/>
+            <rect x="465" y="380" width="70" height="32" fill="#825024"/>
+            <!-- Teapot -->
+            <ellipse cx="500" cy="358" rx="16" ry="11" fill="#F9F6F0"/>
+            <!-- Roof Eave -->
+            <rect x="0" y="0" width="800" height="36" fill="#4A382B"/>
+            <text x="510" y="325" font-family="Georgia, serif" font-size="18" fill="#7D6248" text-anchor="middle" letter-spacing="4">RAON STAY SEOMYEON</text>
+          </svg>
+        `),
+        // Slide 2: Cozy Warm Bedroom (Matches attached photos 3 & 8)
+        "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+            <rect width="800" height="500" fill="#F5EDE1"/>
+            <!-- Headboard Wooden Lattice -->
+            <rect x="140" y="95" width="520" height="220" fill="#EFE4D2" stroke="#9C6B3E" stroke-width="6"/>
+            <line x1="270" y1="95" x2="270" y2="315" stroke="#9C6B3E" stroke-width="4"/>
+            <line x1="400" y1="95" x2="400" y2="315" stroke="#9C6B3E" stroke-width="4"/>
+            <line x1="530" y1="95" x2="530" y2="315" stroke="#9C6B3E" stroke-width="4"/>
+            <!-- Warm Backlight -->
+            <rect x="144" y="295" width="512" height="18" fill="#FFE6B3" opacity="0.9"/>
+            <!-- Round Window -->
+            <circle cx="72" cy="230" r="46" fill="#E3ECEB" stroke="#D2C4B0" stroke-width="5"/>
+            <!-- Plush White Bedding -->
+            <rect x="130" y="310" width="540" height="135" rx="22" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="3"/>
+            <rect x="175" y="285" width="110" height="36" rx="14" fill="#FAF7F2" stroke="#DFD5C7" stroke-width="2"/>
+            <rect x="305" y="285" width="110" height="36" rx="14" fill="#FAF7F2" stroke="#DFD5C7" stroke-width="2"/>
+            <rect x="515" y="285" width="110" height="36" rx="14" fill="#FAF7F2" stroke="#DFD5C7" stroke-width="2"/>
+            <rect x="0" y="445" width="800" height="55" fill="#C49464"/>
+          </svg>
+        `),
+        // Slide 3: Private Foot Bath Spa (Matches attached photo 6)
+        "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+            <rect width="800" height="500" fill="#F2EAE0"/>
+            <!-- Traditional Mountain & Sun Painting -->
+            <rect x="140" y="55" width="340" height="135" rx="4" fill="#1D4E89" stroke="#C8B69E" stroke-width="4"/>
+            <circle cx="220" cy="88" r="11" fill="#FFFFFF"/>
+            <circle cx="400" cy="88" r="11" fill="#E63946"/>
+            <polygon points="160,175 230,95 300,175" fill="#2A9D8F"/>
+            <polygon points="240,175 315,85 390,175" fill="#21867A"/>
+            <polygon points="325,175 395,100 460,175" fill="#2A9D8F"/>
+            <!-- Stone Foot Bath Tub -->
+            <rect x="80" y="255" width="640" height="165" rx="12" fill="#D9CFC3" stroke="#BFAEA0" stroke-width="3"/>
+            <rect x="115" y="285" width="570" height="65" rx="8" fill="#A9C7CE" opacity="0.75"/>
+            <!-- Rolled Towels -->
+            <rect x="430" y="388" width="90" height="26" rx="8" fill="#FFFFFF"/>
+            <rect x="445" y="368" width="65" height="22" rx="8" fill="#FAF7F2"/>
+            <!-- Warm Lanterns -->
+            <rect x="110" y="385" width="36" height="52" rx="4" fill="#8C5828"/>
+            <rect x="117" y="393" width="22" height="34" fill="#FFE8A3"/>
+            <rect x="654" y="385" width="36" height="52" rx="4" fill="#8C5828"/>
+            <rect x="661" y="393" width="22" height="34" fill="#FFE8A3"/>
+            <rect x="0" y="420" width="800" height="80" fill="#E2D8CC"/>
+          </svg>
+        `)
+      ];
+
+      // Local candidate paths if uploaded to GitHub repository alongside index.html
+      const heroCandidates = [
+        ["./hero.jpg", "./hero1.jpg", "./1795439306144.png"],
+        ["./hero2.jpg", "./1795439306685.png"],
+        ["./hero3.jpg", "./1795439307651.png"]
+      ];
+
+      let currentSlide = 0;
+
+      function loadHeroSlide(slideIdx) {
+        currentSlide = slideIdx;
+        const imgEl = document.getElementById("heroImage");
+        const dots = document.querySelectorAll(".hero-dot");
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === slideIdx);
+        });
+
+        const candidates = heroCandidates[slideIdx] || [];
+        let attempt = 0;
+
+        function tryNext() {
+          if (attempt < candidates.length) {
+            imgEl.onerror = function () {
+              attempt++;
+              tryNext();
+            };
+            imgEl.src = candidates[attempt];
+          } else {
+            imgEl.onerror = null;
+            imgEl.src = fallbackArtworks[slideIdx] || fallbackArtworks[0];
+          }
+        }
+        tryNext();
+      }
+
+      /* ======================================================================
+         2. COMPLETE 4-LANGUAGE CONTENT (100% Preserved from Original App)
+         ====================================================================== */
+      const UI_TEXT = {
+        ko: {
+          subtitle: "편안한 휴식을 위한 숙박 이용 안내 가이드북",
+          instruction: "아래 아이콘을 눌러<br />숙소 이용 안내를 확인하세요!",
+          contactShort: "CONTACT",
+          contactFull: "호스트 긴급 연락 (+82 10-2596-0645)",
+          closing: "라온스테이 서면에서 편안하고 행복한 여행 되시길 바랍니다.",
+          copyBtn: "와이파이 비밀번호 복사하기",
+          copiedToast: "와이파이 비밀번호(faef9kc703)가 복사되었습니다!",
+          prev: "← 이전",
+          home: "홈으로",
+          next: "다음 →"
+        },
+        en: {
+          subtitle: "Guest Guidebook for Your Comfortable Stay",
+          instruction: "CLICK THE ICONS BELOW<br />TO KNOW YOUR HOUSE!",
+          contactShort: "CONTACT",
+          contactFull: "Emergency Host Contact (+82 10-2596-0645)",
+          closing: "We wish you a comfortable and happy stay at Raon Stay Seomyeon.",
+          copyBtn: "Copy Wi-Fi Password",
+          copiedToast: "Wi-Fi Password (faef9kc703) copied!",
+          prev: "← PREV",
+          home: "HOME",
+          next: "NEXT →"
+        },
+        zh: {
+          subtitle: "舒适住宿使用指南",
+          instruction: "点击下方图标<br />查看住宿使用指南！",
+          contactShort: "CONTACT",
+          contactFull: "房东紧急联系 (+82 10-2596-0645)",
+          closing: "祝您在西面罗温民宿(Raon Stay Seomyeon)度过舒适愉快的旅程。",
+          copyBtn: "复制 Wi-Fi 密码",
+          copiedToast: "Wi-Fi 密码 (faef9kc703) 已复制！",
+          prev: "← 上一项",
+          home: "返回首页",
+          next: "下一项 →"
+        },
+        ja: {
+          subtitle: "快適なご滞在のためのご案内",
+          instruction: "下のアイコンをタップして<br />ご案内をご確認ください！",
+          contactShort: "CONTACT",
+          contactFull: "ホスト緊急連絡先 (+82 10-2596-0645)",
+          closing: "ラオンステイ西面で快適で幸せな旅をお過ごしください。",
+          copyBtn: "Wi-Fiパスワードをコピー",
+          copiedToast: "Wi-Fiパスワード(faef9kc703)をコピーしました！",
+          prev: "← 前へ",
+          home: "ホーム",
+          next: "次へ →"
+        }
+      };
+
+      const SECTIONS = [
+        {
+          id: "wifi",
+          stepTag: "WIFI ZONE · 5G HIGH-SPEED",
+          serifTitle: "WI-FI",
+          icon: `<svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
+          label: { ko: "와이파이", en: "Wi-Fi", zh: "Wi-Fi", ja: "Wi-Fi" },
+          title: {
+            ko: "무료 초고속 와이파이",
+            en: "Free High-Speed Wi-Fi",
+            zh: "免费高速 Wi-Fi",
+            ja: "無料高速Wi-Fi"
+          },
+          render: (lang) => {
+            const labels = {
+              ko: { id: "네트워크 (ID)", pw: "비밀번호 (PW)" },
+              en: { id: "Network (ID)", pw: "Password (PW)" },
+              zh: { id: "网络名称 (ID)", pw: "密码 (PW)" },
+              ja: { id: "ネットワーク (ID)", pw: "パスワード (PW)" }
+            }[lang];
+            return `
+              <div class="guide-card">
+                <div class="wifi-row">
+                  <span class="wifi-label">${labels.id}</span>
+                  <span class="wifi-value">KT_GiGA_5G_FC7A</span>
+                </div>
+                <div class="wifi-row">
+                  <span class="wifi-label">${labels.pw}</span>
+                  <span class="wifi-value">faef9kc703</span>
+                </div>
+                <button type="button" class="copy-btn" onclick="copyWifiPassword()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span>${UI_TEXT[lang].copyBtn}</span>
+                </button>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "checkin",
+          stepTag: "STEP 01",
+          serifTitle: "CHECK IN / OUT",
+          icon: `<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+          label: { ko: "입·퇴실 안내", en: "Check in/out", zh: "入住/退房", ja: "チェックイン" },
+          title: {
+            ko: "체크인 & 체크아웃",
+            en: "Check-in & Check-out",
+            zh: "入住与退房时间",
+            ja: "チェックイン・チェックアウト"
+          },
+          render: (lang) => {
+            const content = {
+              ko: {
+                inTitle: "체크인 (Check-in)",
+                inTime: "오후 4:00 (16:00)",
+                inDesc: "입실 당일 도어락 비밀번호를 문자로 발송해 드립니다.",
+                outTitle: "체크아웃 (Check-out)",
+                outTime: "오전 11:00 (11:00)",
+                outDesc: "다음 투숙객을 위해 퇴실 시간을 준수해 주세요."
+              },
+              en: {
+                inTitle: "Check-in",
+                inTime: "4:00 PM (16:00)",
+                inDesc: "Door lock passcode will be sent via message on your check-in day.",
+                outTitle: "Check-out",
+                outTime: "11:00 AM (11:00)",
+                outDesc: "Please adhere to the check-out time for the next guests."
+              },
+              zh: {
+                inTitle: "入住时间 (Check-in)",
+                inTime: "下午 4:00 (16:00)",
+                inDesc: "入住当天将通过短信发送门锁密码。",
+                outTitle: "退房时间 (Check-out)",
+                outTime: "上午 11:00 (11:00)",
+                outDesc: "为了下一位房客的入住，请务必准时退房。"
+              },
+              ja: {
+                inTitle: "チェックイン",
+                inTime: "午後 4:00 (16:00)",
+                inDesc: "ご宿泊当日、ドアロックの暗証番号をメッセージでお送りします。",
+                outTitle: "チェックアウト",
+                outTime: "午前 11:00 (11:00)",
+                outDesc: "次のお客様のためにチェックアウト時間をお守りください。"
+              }
+            }[lang];
+            return `
+              <div class="guide-card">
+                <div class="guide-card-cream">
+                  <div class="highlight-badge">${content.inTitle}</div>
+                  <div style="font-size:18px; font-weight:700; color:var(--text-espresso); margin-bottom:4px;">${content.inTime}</div>
+                  <p style="font-size:13px; color:var(--text-muted);">${content.inDesc}</p>
+                </div>
+                <div class="guide-card-cream" style="margin-bottom:0;">
+                  <div class="highlight-badge">${content.outTitle}</div>
+                  <div style="font-size:18px; font-weight:700; color:var(--text-espresso); margin-bottom:4px;">${content.outTime}</div>
+                  <p style="font-size:13px; color:var(--text-muted);">${content.outDesc}</p>
+                </div>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "tv",
+          stepTag: "STEP 02",
+          serifTitle: "TV MIRRORING",
+          icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
+          label: { ko: "TV 미러링", en: "TV Cast", zh: "电视投屏", ja: "TVミラー" },
+          title: {
+            ko: "TV 미러링 사용법",
+            en: "TV Mirroring Guide",
+            zh: "电视投屏使用指南",
+            ja: "TVミラーリングの使い方"
+          },
+          render: (lang) => {
+            const steps = {
+              ko: [
+                "스마트폰을 숙소 와이파이(<strong>KT_GiGA_5G_FC7A</strong>)에 연결하세요.",
+                "스마트폰에서 <strong>Google Home</strong> 앱을 실행하세요.",
+                "앱 화면에서 연결할 <strong>TV</strong> 기기를 선택하세요.",
+                "하단의 <strong>'내 화면 전송 (Cast)'</strong> 버튼을 누르세요.",
+                "TV 화면에 나타나는 연결 허용 창에서 <strong>'승인'</strong>을 선택하면 완료됩니다."
+              ],
+              en: [
+                "Connect your smartphone to the property Wi-Fi (<strong>KT_GiGA_5G_FC7A</strong>).",
+                "Open the <strong>Google Home</strong> app on your smartphone.",
+                "Select the <strong>TV</strong> device from the app screen.",
+                "Tap <strong>'Cast my screen'</strong> at the bottom.",
+                "Select <strong>'Approve / Allow'</strong> on the TV screen to start mirroring."
+              ],
+              zh: [
+                "请将智能手机连接至民宿 Wi-Fi (<strong>KT_GiGA_5G_FC7A</strong>)。",
+                "在手机上打开 <strong>Google Home</strong> 应用。",
+                "在应用界面中选择要连接的 <strong>TV</strong> 设备。",
+                "点击底部的 <strong>“投射屏幕 (Cast)”</strong> 按钮。",
+                "在电视屏幕上弹出的连接请求中选择 <strong>“允许/批准”</strong> 即可完成。"
+              ],
+              ja: [
+                "スマートフォンを宿泊施設のWi-Fi（<strong>KT_GiGA_5G_FC7A</strong>）に接続してください。",
+                "スマートフォンで <strong>Google Home</strong> アプリを起動してください。",
+                "アプリ画面から接続する <strong>TV</strong> デバイスを選択してください。",
+                "画面下部の <strong>「画面をキャスト（Cast）」</strong> をタップしてください。",
+                "テレビ画面に表示される接続許可ウィンドウで <strong>「承認」</strong> を選択すると完了です。"
+              ]
+            }[lang];
+            return `
+              <div class="guide-card">
+                <ul class="step-list">
+                  ${steps.map((s, i) => `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "ac",
+          stepTag: "STEP 03",
+          serifTitle: "A/C & HEATING",
+          icon: `<svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>`,
+          label: { ko: "냉난방기", en: "A/C & Heat", zh: "空调暖气", ja: "冷暖房機" },
+          title: {
+            ko: "냉난방기 사용법",
+            en: "A/C & Heating Guide",
+            zh: "空调与暖气使用指南",
+            ja: "冷暖房機の使い方"
+          },
+          render: (lang) => {
+            const data = {
+              ko: {
+                btns: ["⏻ 전원 (Power)", "🔄 모드 (Mode)", "🌡️ 온도 (+/-)"],
+                steps: [
+                  "리모컨 또는 벽면 컨트롤러의 <strong>① 전원 버튼</strong>을 눌러 켜주세요.",
+                  "<strong>② 모드 버튼</strong>을 눌러 냉방(눈꽃) 또는 난방(태양)을 선택하세요.",
+                  "<strong>③ 온도 버튼(+/-)</strong>으로 원하시는 실내 온도를 맞춰주세요."
+                ],
+                tip: "💡 벽면 조절기 사용 시에도 동일한 전원·모드·온도 버튼으로 간편하게 조작할 수 있습니다."
+              },
+              en: {
+                btns: ["⏻ Power", "🔄 Mode", "🌡️ Temp (+/-)"],
+                steps: [
+                  "Press the <strong>① Power button</strong> on the remote or wall controller.",
+                  "Press the <strong>② Mode button</strong> to select Cooling (Snowflake) or Heating (Sun).",
+                  "Use the <strong>③ Temperature (+/-)</strong> buttons to set your desired room temperature."
+                ],
+                tip: "💡 You can also easily operate the system using the same Power, Mode, and Temp buttons on the wall controller."
+              },
+              zh: {
+                btns: ["⏻ 电源 (Power)", "🔄 模式 (Mode)", "🌡️ 温度 (+/-)"],
+                steps: [
+                  "请按遥控器或墙面控制器上的 <strong>① 电源键</strong> 开机。",
+                  "按 <strong>② 模式键</strong> 选择制冷（雪花图标）或制热（太阳图标）。",
+                  "使用 <strong>③ 温度键 (+/-)</strong> 调节至您喜欢的室内温度。"
+                ],
+                tip: "💡 使用墙面控制面板时，同样可通过电源、模式、温度按键轻松调节。"
+              },
+              ja: {
+                btns: ["⏻ 電源 (Power)", "🔄 モード (Mode)", "🌡️ 温度 (+/-)"],
+                steps: [
+                  "リモコンまたは壁面コントローラーの <strong>① 電源ボタン</strong> を押してオンにしてください。",
+                  "<strong>② モードボタン</strong> を押して冷房（雪マーク）または暖房（太陽マーク）を選択してください。",
+                  "<strong>③ 温度ボタン（+/-）</strong> でご希望の室温に設定してください。"
+                ],
+                tip: "💡 壁面コントローラーでも同じ電源・モード・温度ボタンで簡単に操作できます。"
+              }
+            }[lang];
+            return `
+              <div class="guide-card">
+                <div class="ac-diagram">
+                  ${data.btns.map((b, i) => `
+                    <div class="ac-btn-box">
+                      <span class="ac-btn-num">${i + 1}</span>
+                      <div class="ac-btn-label">${b}</div>
+                    </div>
+                  `).join("")}
+                </div>
+                <ul class="step-list">
+                  ${data.steps.map((s, i) => `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+                </ul>
+                <div class="tip-box">${data.tip}</div>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "induction",
+          stepTag: "STEP 04",
+          serifTitle: "INDUCTION",
+          icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/></svg>`,
+          label: { ko: "인덕션", en: "Induction", zh: "电磁炉", ja: "IHコンロ" },
+          title: {
+            ko: "인덕션 사용법",
+            en: "Induction Cooktop Guide",
+            zh: "电磁炉使用指南",
+            ja: "IHクッキングヒーター"
+          },
+          render: (lang) => {
+            const steps = {
+              ko: [
+                "인덕션 상판의 <strong>전원 활성화</strong> 표시를 터치하세요.",
+                "<strong>잠금 해제</strong> 버튼을 <strong>3초간</strong> 길게 눌러 잠금을 해제하세요.",
+                "사용할 화구의 <strong>전원 켜기</strong> 버튼을 터치하세요.",
+                "<strong>좌/우 화력 조절 (+/-)</strong> 버튼으로 원하는 세기를 조절하세요.",
+                "조리 후 <strong>전원 끄기</strong>를 눌러주세요. (상판이 식을 때까지 <strong>잔열 LED</strong>가 점등될 수 있습니다.)"
+              ],
+              en: [
+                "Touch the <strong>Power Activation</strong> icon on the induction panel.",
+                "Press and hold the <strong>Unlock</strong> button for <strong>3 seconds</strong>.",
+                "Touch the <strong>Power On</strong> button for the cooking zone you wish to use.",
+                "Adjust the heat level using the <strong>Left/Right (+/-)</strong> buttons.",
+                "Press <strong>Power Off</strong> after cooking. (The <strong>Residual Heat LED</strong> may stay lit until the surface cools down.)"
+              ],
+              zh: [
+                "轻触电磁炉面板上的 <strong>电源激活</strong> 标志。",
+                "长按 <strong>解锁</strong> 按钮 <strong>3秒</strong> 解除童锁。",
+                "轻触您要使用的炉灶 <strong>开启电源</strong> 按钮。",
+                "通过 <strong>左/右火力调节 (+/-)</strong> 按钮选择所需火力。",
+                "烹饪结束后请按 <strong>关闭电源</strong>。（在面板冷却前，<strong>余热指示灯 LED</strong> 可能会保持亮起。）"
+              ],
+              ja: [
+                "IH天板の <strong>電源有効化</strong> マークにタッチしてください。",
+                "<strong>ロック解除</strong> ボタンを <strong>3秒間</strong> 長押ししてロックを解除してください。",
+                "使用するコンロの <strong>電源オン</strong> ボタンにタッチしてください。",
+                "<strong>左右の火力調節（+/-）</strong> ボタンでお好みの火力を設定してください。",
+                "調理後は <strong>電源オフ</strong> を押してください。（天板が冷めるまで <strong>残熱LED</strong> が点灯する場合があります。）"
+              ]
+            }[lang];
+            return `
+              <div class="guide-card">
+                <ul class="step-list">
+                  ${steps.map((s, i) => `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "footbath",
+          stepTag: "STEP 05",
+          serifTitle: "FOOT BATH",
+          icon: `<svg viewBox="0 0 24 24"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4z"/><path d="M8 7c0-1.5 1-2 1-3.5"/><path d="M12 7c0-1.5 1-2 1-3.5"/><path d="M16 7c0-1.5 1-2 1-3.5"/></svg>`,
+          label: { ko: "족욕탕", en: "Foot Bath", zh: "足浴池", ja: "足湯" },
+          title: {
+            ko: "족욕탕 사용법",
+            en: "Foot Bath Guide",
+            zh: "足浴池使用指南",
+            ja: "足湯の使い方"
+          },
+          render: (lang) => {
+            const items = {
+              ko: [
+                "이용 전 <strong>배수 마개를 단단히 막은 후</strong> 적정 온도의 온수를 받아주세요.",
+                "이용 후에는 반드시 <strong>배수 마개를 열어 물을 완전히 빼주세요</strong>."
+              ],
+              en: [
+                "Before use, <strong>securely close the drain plug</strong> and fill with warm water at a comfortable temperature.",
+                "After use, please be sure to <strong>open the drain plug and drain all water completely</strong>."
+              ],
+              zh: [
+                "使用前请先 <strong>盖紧排水塞</strong>，再放入适宜温度的热水。",
+                "使用后请务必 <strong>打开排水塞，将水完全排干</strong>。"
+              ],
+              ja: [
+                "ご利用前に <strong>排水栓をしっかり閉めてから</strong> 適温のお湯をためてください。",
+                "ご利用後は必ず <strong>排水栓を開けてお湯を完全に抜いてください</strong>。"
+              ]
+            }[lang];
+            return `
+              <div class="guide-card">
+                <ul class="step-list">
+                  ${items.map((txt) => `<li class="step-item"><span class="bullet-dot"></span><span>${txt}</span></li>`).join("")}
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "kettle",
+          stepTag: "STEP 06",
+          serifTitle: "KETTLE",
+          icon: `<svg viewBox="0 0 24 24"><path d="M6 8h10l2 11H4L6 8z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1"/><path d="M8 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>`,
+          label: { ko: "커피포트", en: "Kettle", zh: "电热水壶", ja: "電気ケトル" },
+          title: {
+            ko: "커피포트 사용법",
+            en: "Electric Kettle Guide",
+            zh: "电热水壶使用指南",
+            ja: "電気ケトルの使い方"
+          },
+          render: (lang) => {
+            const steps = {
+              ko: [
+                "받침대의 <strong>원형 버튼</strong>을 눌러 전원을 켜주세요.",
+                "<strong>원형 다이얼</strong>을 돌려 원하시는 온도를 설정하세요.",
+                "다시 <strong>원형 버튼</strong>을 누르면 가열이 시작됩니다."
+              ],
+              en: [
+                "Press the <strong>round button</strong> on the base to turn on the power.",
+                "Turn the <strong>round dial</strong> to set your desired temperature.",
+                "Press the <strong>round button</strong> again to start heating."
+              ],
+              zh: [
+                "按下底座上的 <strong>圆形按钮</strong> 开启电源。",
+                "旋转 <strong>圆形旋钮</strong> 设定所需温度。",
+                "再次按下 <strong>圆形按钮</strong> 即开始加热。"
+              ],
+              ja: [
+                "台座の <strong>丸いボタン</strong> を押して電源を入れてください。",
+                "<strong>丸いダイヤル</strong> を回してご希望の温度を設定してください。",
+                "もう一度 <strong>丸いボタン</strong> を押すと加熱が始まります。"
+              ]
+            }[lang];
+            return `
+              <div class="guide-card">
+                <ul class="step-list">
+                  ${steps.map((s, i) => `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "microwave",
+          stepTag: "STEP 07",
+          serifTitle: "MICROWAVE",
+          icon: `<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><rect x="5" y="8" width="11" height="8" rx="1"/><circle cx="19" cy="10" r="1"/><circle cx="19" cy="14" r="1"/></svg>`,
+          label: { ko: "전자레인지", en: "Microwave", zh: "微波炉", ja: "電子レンジ" },
+          title: {
+            ko: "전자레인지 사용법",
+            en: "Microwave Guide",
+            zh: "微波炉使用指南",
+            ja: "電子レンジの使い方"
+          },
+          render: (lang) => {
+            const data = {
+              ko: {
+                steps: [
+                  "<strong>① 출력설정</strong> 버튼을 눌러 출력을 선택하세요. (기본 <strong>P100 / 700W</strong>)",
+                  "<strong>⑤ 하단 다이얼</strong>을 시계 방향으로 돌려 조리 시간을 설정하세요.",
+                  "<strong>③ 조리시작 / +10초</strong> 버튼을 누르면 작동이 시작됩니다."
+                ],
+                warn: "⚠️ 주의사항: 은박지(알루미늄 호일), 금속 용기, 껍질 있는 날달걀은 절대 넣지 마세요."
+              },
+              en: {
+                steps: [
+                  "Press the <strong>① Power Level</strong> button to select power (Default: <strong>P100 / 700W</strong>).",
+                  "Turn the <strong>⑤ Bottom Dial</strong> clockwise to set the cooking time.",
+                  "Press the <strong>③ Start / +10s</strong> button to begin heating."
+                ],
+                warn: "⚠️ Caution: Never put aluminum foil, metal containers, or raw eggs in shells inside."
+              },
+              zh: {
+                steps: [
+                  "按 <strong>① 火力设定</strong> 按钮选择功率（默认 <strong>P100 / 700W</strong>）。",
+                  "顺时针旋转 <strong>⑤ 底部旋钮</strong> 设定加热时间。",
+                  "按 <strong>③ 开始烹饪 / +10秒</strong> 按钮即可开始运行。"
+                ],
+                warn: "⚠️ 注意事项：严禁放入锡纸（铝箔）、金属容器及带壳生鸡蛋。"
+              },
+              ja: {
+                steps: [
+                  "<strong>① 出力設定</strong> ボタンを押して出力を選択してください（基本 <strong>P100 / 700W</strong>）。",
+                  "<strong>⑤ 下部ダイヤル</strong> を時計回りに回して調理時間を設定してください。",
+                  "<strong>③ 調理スタート / +10秒</strong> ボタンを押すと加熱が始まります。"
+                ],
+                warn: "⚠️ 注意事項：アルミホイル、金属製容器、殻付きの生卵は絶対に入れないでください。"
+              }
+            }[lang];
+            return `
+              <div class="guide-card">
+                <ul class="step-list">
+                  ${data.steps.map((s, i) => `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+                </ul>
+                <div class="warning-box">${data.warn}</div>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "laundry",
+          stepTag: "STEP 08",
+          serifTitle: "LAUNDRY",
+          icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/></svg>`,
+          label: { ko: "세탁·건조", en: "Laundry", zh: "洗衣烘干", ja: "洗濯乾燥機" },
+          title: {
+            ko: "세탁기 & 건조기 사용법",
+            en: "Washing Machine & Dryer",
+            zh: "洗衣机与烘干机指南",
+            ja: "洗濯機・乾燥機の使い方"
+          },
+          render: (lang) => {
+            const data = {
+              ko: {
+                sub: "아래쪽: 세탁기 / 위쪽: 건조기 (동일 방식)",
+                steps: [
+                  "<strong>전원 버튼</strong>을 눌러 전원을 켜주세요.",
+                  "다이얼을 돌려 원하시는 <strong>코스</strong>를 선택하세요.",
+                  "<strong>동작 / 일시정지</strong> 버튼을 누르면 작동이 시작됩니다."
+                ]
+              },
+              en: {
+                sub: "Bottom: Washer / Top: Dryer (Same Operation)",
+                steps: [
+                  "Press the <strong>Power button</strong> to turn on the machine.",
+                  "Turn the dial to select your desired <strong>Course / Cycle</strong>.",
+                  "Press the <strong>Start / Pause</strong> button to begin."
+                ]
+              },
+              zh: {
+                sub: "下方：洗衣机 / 上方：烘干机（操作方式相同）",
+                steps: [
+                  "按下 <strong>电源键</strong> 开启机器。",
+                  "旋转旋钮选择所需的 <strong>洗涤/烘干模式</strong>。",
+                  "按下 <strong>启动 / 暂停</strong> 键即可开始运行。"
+                ]
+              },
+              ja: {
+                sub: "下段：洗濯機 / 上段：乾燥機（同じ操作方法）",
+                steps: [
+                  "<strong>電源ボタン</strong> を押して電源を入れてください。",
+                  "ダイヤルを回してご希望の <strong>コース</strong> を選択してください。",
+                  "<strong>スタート / 一時停止</strong> ボタンを押すと運転が始まります。"
+                ]
+              }
+            }[lang];
+            return `
+              <div class="guide-card">
+                <div class="highlight-badge">${data.sub}</div>
+                <ul class="step-list">
+                  ${data.steps.map((s, i) => `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "checkout",
+          stepTag: "STEP 09",
+          serifTitle: "CHECK-OUT",
+          icon: `<svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+          label: { ko: "퇴실 준비", en: "Check-out", zh: "退房准备", ja: "退室準備" },
+          title: {
+            ko: "퇴실 준비 체크리스트",
+            en: "Check-out Preparation",
+            zh: "退房准备清单",
+            ja: "チェックアウト準備リスト"
+          },
+          render: (lang) => {
+            const items = {
+              ko: [
+                "사용한 식기류 설거지 완료",
+                "전체 조명, 냉난방기 소등 및 창문 단속"
+              ],
+              en: [
+                "Wash all used dishes and kitchenware",
+                "Turn off all lights, A/C & heating, and close windows"
+              ],
+              zh: [
+                "清洗使用过的餐具及厨具",
+                "关闭所有照明灯光、空调暖气并关好窗户"
+              ],
+              ja: [
+                "使用した食器類の洗い物完了",
+                "すべての照明・冷暖房機の消灯および窓の施錠"
+              ]
+            }[lang];
+            return `
+              <div class="guide-card">
+                ${items.map((txt, idx) => {
+                  const isChecked = checklistState[idx] ? "checked" : "";
+                  return `
+                    <div class="checklist-item ${isChecked}" onclick="toggleCheckItem(${idx})" role="checkbox" aria-checked="${!!checklistState[idx]}">
+                      <div class="check-box-circle">
+                        ${checklistState[idx] ? "✓" : ""}
+                      </div>
+                      <span class="checklist-text">${txt}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `;
+          }
+        },
+        {
+          id: "luggage",
+          stepTag: "STEP 10",
+          serifTitle: "LUGGAGE",
+          icon: `<svg viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/></svg>`,
+          label: { ko: "짐보관실", en: "Luggage", zh: "行李寄存", ja: "荷物預かり" },
+          title: {
+            ko: "짐보관실 이용 안내",
+            en: "Luggage Storage Guide",
+            zh: "行李寄存室使用指南",
+            ja: "荷物預かり所のご案内"
+          },
+          render: (lang) => {
+            const data = {
+              ko: {
+                hoursLabel: "이용 시간",
+                hours: "09:00 ~ 20:00",
+                items: [
+                  "1층과 3층에 마련된 자물쇠를 이용하여 짐을 안전하게 보관해 주세요.",
+                  "귀중품은 반드시 직접 소지해 주세요."
+                ]
+              },
+              en: {
+                hoursLabel: "Operating Hours",
+                hours: "09:00 ~ 20:00",
+                items: [
+                  "Please store your luggage safely using the locks provided on the 1st and 3rd floors.",
+                  "Please keep all valuables with you at all times."
+                ]
+              },
+              zh: {
+                hoursLabel: "开放时间",
+                hours: "09:00 ~ 20:00",
+                items: [
+                  "请使用 1 楼和 3 楼提供的密码锁安全存放您的行李。",
+                  "贵重物品请务必随身携带。"
+                ]
+              },
+              ja: {
+                hoursLabel: "利用時間",
+                hours: "09:00 ~ 20:00",
+                items: [
+                  "1階と3階に用意されている鍵を利用して、お荷物を安全に保管してください。",
+                  "貴重品は必ずご自身でお持ち歩きください。"
+                ]
+              }
+            }[lang];
+            return `
+              <div class="guide-card">
+                <div class="guide-card-cream">
+                  <div class="highlight-badge">${data.hoursLabel}</div>
+                  <div style="font-size:18px; font-weight:700; color:var(--text-espresso);">${data.hours}</div>
+                </div>
+                <ul class="step-list">
+                  ${data.items.map((txt) => `<li class="step-item"><span class="bullet-dot"></span><span>${txt}</span></li>`).join("")}
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "rules",
+          stepTag: "STEP 11",
+          serifTitle: "HOUSE RULES",
+          icon: `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+          label: { ko: "이용 규정", en: "House Rules", zh: "住宿规定", ja: "利用規約" },
+          title: {
+            ko: "숙소 이용 규정",
+            en: "House Rules",
+            zh: "住宿使用规定",
+            ja: "宿泊施設利用規約"
+          },
+          render: (lang) => {
+            const rules = {
+              ko: [
+                "전 객실 및 건물 내 <strong>절대 금연</strong> (위반 시 특수청소비 및 배상금 부과)",
+                "<strong>반려동물 입실 불가</strong>"
+              ],
+              en: [
+                "<strong>Strictly No Smoking</strong> in all rooms and inside the building (Special cleaning fees and damages will be charged upon violation)",
+                "<strong>No Pets Allowed</strong>"
+              ],
+              zh: [
+                "所有客房及建筑内 <strong>严禁吸烟</strong>（违规将收取特殊清洁费及赔偿金）",
+                "<strong>禁止携带宠物入住</strong>"
+              ],
+              ja: [
+                "全客室および建物内 <strong>完全禁煙</strong>（違反時は特別清掃費および賠償金を請求いたします）",
+                "<strong>ペット同伴不可</strong>"
+              ]
+            }[lang];
+            return `
+              <div class="guide-card">
+                <div class="warning-box" style="margin-top:0;">
+                  <ul class="step-list">
+                    ${rules.map((r) => `<li class="step-item" style="color:var(--danger-text);"><span class="bullet-dot" style="background:var(--danger-text);"></span><span>${r}</span></li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            `;
+          }
+        }
+      ];
+
+      /* ======================================================================
+         3. APPLICATION STATE & SAFE STORAGE (KakaoTalk In-App Browser Safe)
+         ====================================================================== */
+      let currentLang = "ko";
+      let activeSectionIndex = 0;
+      let checklistState = [false, false];
+
+      try {
+        const saved = localStorage.getItem("raonstay_checkout_checks");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 2) {
+            checklistState = parsed;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted webviews
+      }
+
+      function saveChecklist() {
+        try {
+          localStorage.setItem("raonstay_checkout_checks", JSON.stringify(checklistState));
+        } catch (e) {}
+      }
+
+      /* ======================================================================
+         4. RENDERING & INTERACTION HANDLERS
+         ====================================================================== */
+      function renderHome() {
+        const t = UI_TEXT[currentLang];
+        document.getElementById("welcomeSubtitle").textContent = t.subtitle;
+        document.getElementById("gridInstruction").innerHTML = t.instruction;
+        document.getElementById("homeContactLabel").textContent = t.contactShort;
+        document.getElementById("homeClosingText").textContent = t.closing;
+
+        const gridEl = document.getElementById("iconGrid");
+        gridEl.innerHTML = SECTIONS.map((sec, idx) => `
+          <button type="button" class="grid-item" onclick="openSection(${idx})" aria-label="${sec.label[currentLang]}">
+            <div class="circle-icon">${sec.icon}</div>
+            <span class="grid-label">${sec.label[currentLang]}</span>
+          </button>
+        `).join("");
+      }
+
+      function renderSideRail() {
+        const railEl = document.getElementById("sideRail");
+        const homeBtnHtml = `
+          <button type="button" class="rail-home-btn" onclick="goHome()" title="Home" aria-label="Back to Home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="6" height="6" rx="1.5"/>
+              <rect x="14" y="4" width="6" height="6" rx="1.5"/>
+              <rect x="4" y="14" width="6" height="6" rx="1.5"/>
+              <rect x="14" y="14" width="6" height="6" rx="1.5"/>
+            </svg>
+          </button>
+        `;
+
+        const iconsHtml = SECTIONS.map((sec, idx) => `
+          <button
+            type="button"
+            class="rail-icon-btn ${idx === activeSectionIndex ? "active" : ""}"
+            onclick="openSection(${idx})"
+            title="${sec.label[currentLang]}"
+            aria-label="${sec.label[currentLang]}"
+          >
+            ${sec.icon}
+          </button>
+        `).join("");
+
+        railEl.innerHTML = homeBtnHtml + iconsHtml;
+      }
+
+      function renderDetail() {
+        const sec = SECTIONS[activeSectionIndex];
+        const t = UI_TEXT[currentLang];
+
+        document.getElementById("detailStepTag").textContent = sec.stepTag;
+        document.getElementById("detailSerifTitle").textContent = sec.serifTitle;
+        document.getElementById("detailLocalTitle").textContent = sec.title[currentLang];
+        document.getElementById("detailBody").innerHTML = sec.render(currentLang);
+
+        document.getElementById("prevSectionBtn").textContent = t.prev;
+        document.getElementById("backHomeBtn").textContent = t.home;
+        document.getElementById("nextSectionBtn").textContent = t.next;
+        document.getElementById("detailContactLabel").textContent = t.contactFull;
+        document.getElementById("pageIndicator").textContent = `${activeSectionIndex + 1} / ${SECTIONS.length}`;
+
+        renderSideRail();
+      }
+
+      window.openSection = function (index) {
+        activeSectionIndex = (index + SECTIONS.length) % SECTIONS.length;
+        document.getElementById("homeView").classList.add("hidden");
+        document.getElementById("detailView").classList.remove("hidden");
+        renderDetail();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.goHome = function () {
+        document.getElementById("detailView").classList.add("hidden");
+        document.getElementById("homeView").classList.remove("hidden");
+        renderHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.toggleCheckItem = function (idx) {
+        checklistState[idx] = !checklistState[idx];
+        saveChecklist();
+        renderDetail();
+      };
+
+      window.copyWifiPassword = function () {
+        const pw = "faef9kc703";
+        const msg = UI_TEXT[currentLang].copiedToast;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pw).then(() => {
+            showToast(msg);
+          }).catch(() => {
+            fallbackCopy(pw, msg);
+          });
+        } else {
+          fallbackCopy(pw, msg);
+        }
+      };
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (e) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toastEl = document.getElementById("toast");
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      // Language Switcher Events
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLang = btn.getAttribute("data-lang");
+          document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderHome();
+          if (!document.getElementById("detailView").classList.contains("hidden")) {
+            renderDetail();
+          }
+        });
+      });
+
+      // Detail Navigation Buttons
+      document.getElementById("prevSectionBtn").addEventListener("click", () => {
+        openSection(activeSectionIndex - 1);
+      });
+      document.getElementById("backHomeBtn").addEventListener("click", () => {
+        goHome();
+      });
+      document.getElementById("nextSectionBtn").addEventListener("click", () => {
+        openSection(activeSectionIndex + 1);
+      });
+
+      // Hero Photo Gallery Dots & Tap-to-Cycle
+      document.querySelectorAll(".hero-dot").forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const slide = parseInt(dot.getAttribute("data-slide"), 10);
+          loadHeroSlide(slide);
+        });
+      });
+
+      document.getElementById("heroFrame").addEventListener("click", () => {
+        loadHeroSlide((currentSlide + 1) % 3);
+      });
+
+      // Initial Boot
+      loadHeroSlide(0);
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
