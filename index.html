@@ -25,8 +25,8 @@
     .hero-title{font-family:"Noto Serif KR",Georgia,serif;font-size:25px;font-weight:700;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.3)}
     .hero-sub{font-size:13px;opacity:.92;margin-top:4px}
     .lang-wrap{padding:15px 16px 6px}
-    .lang-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--soft);padding:5px;border-radius:14px;border:1px solid var(--bd)}
-    .lang-btn{border:none;background:transparent;color:var(--mu);font:600 13px/1 inherit;padding:9px 4px;border-radius:10px;cursor:pointer}
+    .lang-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--soft);padding:5px;border-radius:14px;border:1px solid var(--bd)}
+    .lang-btn{border:none;background:transparent;color:var(--mu);font:600 12.5px/1 inherit;padding:9px 2px;border-radius:10px;cursor:pointer;white-space:nowrap}
     .lang-btn.active{background:var(--card);color:var(--dk);box-shadow:0 2px 6px rgba(44,33,25,.1)}
     .hint{padding:8px 18px 10px;font-size:12.5px;color:var(--mu);font-weight:500}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 16px}
@@ -55,8 +55,8 @@
     .s-step{font-size:11px;font-weight:700;color:var(--ac);letter-spacing:.05em}
     .s-title{font-size:18px;font-weight:700;line-height:1.25;word-break:keep-all}
     .x-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:21px;line-height:1;cursor:pointer;flex-shrink:0}
-    .s-lang{display:flex;gap:6px;padding:10px 16px 0;flex-shrink:0}
-    .s-lang button{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--mu);font:600 12px/1 inherit;padding:7px 4px;border-radius:9px;cursor:pointer}
+    .s-lang{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 16px 0;flex-shrink:0}
+    .s-lang button{border:1px solid var(--bd);background:var(--card);color:var(--mu);font:600 11.5px/1 inherit;padding:7px 2px;border-radius:9px;cursor:pointer;white-space:nowrap}
     .s-lang button.active{background:var(--dk);color:#FFF;border-color:var(--dk)}
     .s-body{padding:14px 16px 20px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px}
     .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px}
@@ -120,7 +120,8 @@
       <div class="lang-bar">
         <button type="button" class="lang-btn active" data-lang="kr">한국어</button>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="cn">中文</button>
+        <button type="button" class="lang-btn" data-lang="cn">简体</button>
+        <button type="button" class="lang-btn" data-lang="tw">繁體</button>
         <button type="button" class="lang-btn" data-lang="jp">日本語</button>
       </div>
     </div>
@@ -150,7 +151,8 @@
       <div class="s-lang">
         <button type="button" class="active" data-lang="kr">한국어</button>
         <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="cn">中文</button>
+        <button type="button" data-lang="cn">简体</button>
+        <button type="button" data-lang="tw">繁體</button>
         <button type="button" data-lang="jp">日本語</button>
       </div>
       <div class="s-body" id="sheetBody"></div>
@@ -188,22 +190,236 @@
       kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료"},
       en:{title:"Laon Stay Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done"},
       cn:{title:"Laon Stay 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成"},
+      tw:{title:"Laon Stay 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",copied:"已複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成"},
       jp:{title:"Laon Stay 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了"}
     };
 
     const ITEMS = [
-      {num:"01",icon:"checkin",label:{kr:"체크인·아웃",en:"Check-in/Out",cn:"入退房",jp:"入退室"},title:{kr:"체크인 & 체크아웃",en:"Check-in & Check-out",cn:"入住与退房",jp:"チェックイン・アウト"},d:{type:"checkin",inL:{kr:"체크인",en:"Check-in",cn:"入住",jp:"チェックイン"},inT:{kr:"오후 4:00",en:"4:00 PM",cn:"下午 4:00",jp:"午後 4:00"},inN:{kr:"도어락 비밀번호 문자 발송",en:"Door code sent via SMS",cn:"门锁密码将通过短信发送",jp:"暗証番号はメッセージで送信"},outL:{kr:"체크아웃",en:"Check-out",cn:"退房",jp:"チェックアウト"},outT:{kr:"오전 11:00",en:"11:00 AM",cn:"上午 11:00",jp:"午前 11:00"},outN:{kr:"퇴실 시간 준수 부탁드립니다.",en:"Please strictly respect check-out time.",cn:"为了下一位客人的入住，请准时退房。",jp:"時間厳守をお願いいたします。"}}},
-      {num:"02",icon:"wifi",label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",jp:"Wi-Fi・TV"},title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",jp:"Wi-Fi とテレビミラーリング"},d:{type:"wifi",tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",jp:"テレビミラーリングの使い方"},steps:{kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],en:["Connect your phone to the room Wi-Fi.","Install the Google Home app on your phone.","Select the TV in the Google Home app.","Tap the Cast (screen transfer) button.","Once approved, your phone screen appears on the TV."],cn:["连接客房 Wi-Fi。","在手机上安装 Google Home 应用。","在 Google Home 应用中选择电视。","点击屏幕传输（投屏）按钮。","连接批准后，手机画面就会显示在电视上。"],jp:["Wi-Fi に接続します。","スマホに Google Home アプリをインストールします。","Google Home アプリで「テレビ」を選択します。","画面転送（キャスト）ボタンを押します。","接続が承認されると、スマホ画面がテレビに表示されます。"]}}},
-      {num:"03",icon:"ac",label:{kr:"냉난방기",en:"A/C & Heat",cn:"空调地暖",jp:"冷暖房"},title:{kr:"냉난방기 이용법",en:"A/C & Heating Guide",cn:"空调使用方法",jp:"冷暖房の使い方"},d:{type:"ac",pTitle:{kr:"리모컨 주요 버튼 안내",en:"Main Controller Buttons",cn:"控制器主要按钮",jp:"リモコン主要ボタン"},btns:{kr:[["①","전원(주황)",1],["②","모드",0],["③","온도 (+/-)",0]],en:[["①","Power",1],["②","Mode",0],["③","Temp (+/-)",0]],cn:[["①","电源(橙色)",1],["②","模式",0],["③","温度 (+/-)",0]],jp:[["①","電源",1],["②","モード",0],["③","温度 (+/-)",0]]},steps:{kr:["① 전원 버튼(주황색 아이콘): 전원을 켜거나 끕니다.","② 모드: 냉방, 난방, 제습, 송풍, 자동 등을 변경합니다.","③ 온도 (+/-): 희망 온도를 올리거나 내립니다."],en:["① Power button (orange icon): Turns the A/C on or off.","② Mode: Switch Cooling, Heating, Dehumidify, Fan, Auto.","③ Temperature (+/-): Raise or lower desired temperature."],cn:["① 电源按钮（橙色图标）：开启或关闭空调。","② 模式：切换制冷、供暖、除湿、送风、自动等。","③ 温度（+/-）：调节所需温度。"],jp:["① 電源ボタン（オレンジ色）：オン・オフを切り替えます。","② モード：冷房・暖房・除湿・送風・自動などを変更します。","③ 温度（+/-）：希望温度を上げ下げします。"]},note:{kr:"위 3가지 버튼만으로 조작해 주세요.",en:"Please operate using only the three buttons above.",cn:"请仅使用上述三个按钮进行操作。",jp:"上記の3つのボタンのみで操作してください。"}}},
-      {num:"04",icon:"induction",label:{kr:"인덕션",en:"Induction",cn:"电磁炉",jp:"IH調理器"},title:{kr:"인덕션 이용법",en:"Induction Cooktop",cn:"电磁炉使用方法",jp:"IH調理器の使い方"},d:{type:"induction",keys:{kr:["전원 (Power)","좌측 화구","타이머","우측 화구","일시정지","잠금 (3초)"],en:["Power","Left Burner","Timer","Right Burner","Pause","Lock (3 sec)"],cn:["电源","左侧炉头","定时","右侧炉头","暂停","锁定 (3秒)"],jp:["電源","左バーナー","タイマー","右バーナー","一時停止","ロック (3秒)"]},steps:{kr:["전원 켜기: 전원 버튼을 길게 터치하여 잠금 버튼을 활성화합니다.","잠금 해제: 잠금 버튼을 길게 터치해 해제하면 전원 버튼이 점멸합니다.","가동 시작: 전원 버튼을 다시 길게 터치하여 전원을 켭니다.","화력 조절: 사용할 화구의 + 버튼으로 켜고 - 버튼으로 조절합니다.","전원 끄기: 전원 버튼을 길게 터치해 끕니다. (잠시 LED가 점멸합니다.)"],en:["Activate: Hold Power to light up the Lock button.","Unlock: Hold Lock until Power blinks.","Power On: Hold Power to turn on the cooktop.","Heat Control: Touch + to start and - to adjust heat.","Power Off: Hold Power. The LED blinks briefly afterward."],cn:["激活：长按电源键以激活锁定键。","解锁：长按锁定键解锁，电源键会闪烁。","开机：再次长按电源键开机。","火力调节：轻触对应炉头的 + 键开启，- 键调小火力。","关机：长按电源键关机（指示灯会闪烁一段时间）。"],jp:["起動準備：電源ボタンを長押ししロックを点灯させます。","ロック解除：ロックボタンを長押しすると電源が点滅します。","電源オン：電源ボタンを長押しして電源を入れます。","火力調整：使うバーナーの + で開始し - で調整します。","電源オフ：電源ボタンを長押しします（しばらくLEDが点滅します）。"]}}},
-      {num:"05",icon:"footbath",label:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚池",jp:"足湯"},title:{kr:"족욕탕 사용법",en:"Foot Bath Guide",cn:"足浴池使用指南",jp:"足湯の使い方"},d:{type:"bullets",h:{kr:"힐링 족욕 안내",en:"Relaxing Foot Bath",cn:"舒缓足浴指南",jp:"ヒーリング足湯のご案内"},list:{kr:["배수 마개를 막고 온수를 받아주세요.","사용 후 마개를 열어 물을 완전히 빼주세요."],en:["Close the drain stopper and fill with warm water.","Open the stopper and drain all water after use."],cn:["塞住排水塞，注入温水。","使用完毕后请打开塞子排干水。"],jp:["排水栓をしてお湯をためてください。","ご利用後は栓を抜いてしっかり排水してください。"]}}},
-      {num:"06",icon:"coffee",label:{kr:"커피포트",en:"Coffee Pot",cn:"咖啡壶",jp:"コーヒーポット"},title:{kr:"커피포트 사용법",en:"Coffee Pot Guide",cn:"咖啡壶使用方法",jp:"コーヒーポットの使い方"},d:{type:"steps",h:{kr:"간단 사용 순서",en:"How to Operate",cn:"操作步骤",jp:"操作手順"},list:{kr:["전원: 원형 버튼을 한 번 눌러 전원을 켭니다.","온도 설정: 원형 버튼을 돌려 희망 온도를 맞춥니다.","가열 시작: 원형 버튼을 한 번 더 눌러 가열을 시작합니다."],en:["Power: Press the round button once to turn on.","Temperature: Turn the round dial to set temperature.","Heating: Press the round button once more to heat."],cn:["电源：按一次圆形按钮即可开机。","温度设置：旋转圆形按钮设置所需温度。","开始加热：再次按下圆形按钮开始加热。"],jp:["電源：丸いボタンを一度押して電源を入れます。","温度設定：丸いボタンを回して希望温度を設定します。","加熱開始：もう一度丸いボタンを押すと加熱が始まります。"]}}},
-      {num:"07",icon:"microwave",label:{kr:"전자레인지",en:"Microwave",cn:"微波炉",jp:"電子レンジ"},title:{kr:"전자레인지 사용법",en:"Microwave Guide",cn:"微波炉使用方法",jp:"電子レンジの使い方"},d:{type:"microwave",warn:{kr:"주의: 컵라면, 알루미늄 호일, 금속 용기, 껍질 있는 달걀은 절대 넣지 마세요!",en:"Warning: NEVER put cup noodles, aluminum foil, metal containers, or eggs with shells inside!",cn:"注意：切勿放入杯面、铝箔纸、金属容器或带壳鸡蛋！",jp:"注意：カップ麺、アルミホイル、金属容器、殻付き卵は絶対に入れないでください！"},qH:{kr:"빠른 사용 순서",en:"Quick Start",cn:"快速操作步骤",jp:"簡単操作手順"},qList:{kr:["출력 설정: ① 버튼을 한 번 눌러 P100 (700W)으로 설정합니다.","시간 설정: ⑤ 다이얼을 시계 방향으로 돌려 시간을 맞춥니다.","조리 시작: ③ 버튼을 한 번 눌러 조리를 시작합니다."],en:["Output: Press ① once to select P100 (700W).","Time: Turn dial ⑤ clockwise to set time.","Start: Press ③ once to start heating."],cn:["输出设置：按一次 ① 按钮设置为 P100 (700W)。","时间设置：顺时针旋转 ⑤ 旋钮设定时间。","开始烹饪：按一次 ③ 按钮开始加热。"],jp:["出力設定：① を一度押して P100 (700W) に設定します。","時間設定：⑤ ダイヤルを時計回りに回して時間を設定します。","調理開始：③ を一度押して加熱を始めます。"]},bH:{kr:"버튼별 기능 안내",en:"Button Guide",cn:"按钮功能说明",jp:"各ボタンの機能"},bList:{kr:["① 출력설정: 데우기 강도 조절 (700W, 500W 등)","② 예약 / 시간 / 해동: 조리 예약 및 냉동식품 해동","③ 조리시작 / +10초: 시작 및 누를 때마다 +10초","④ 정지 / 취소: 일시 정지 또는 설정 취소","⑤ 자동조리 선택 & 다이얼: 메뉴·시간·무게 조절"],en:["① Power Level: Adjust power (700W, 500W, etc.)","② Timer / Defrost: Schedule or defrost frozen food","③ Start / +10s: Start or add 10 seconds per press","④ Stop / Cancel: Pause or cancel settings","⑤ Auto Cook / Dial: Menu, time and weight"],cn:["① 输出设置：调节加热强度（700W、500W等）","② 预约/时间/解冻：预约及解冻冷冻食品","③ 开始/+10秒：开始加热，每按一次增加10秒","④ 停止/取消：暂停或取消设置","⑤ 自动菜单/旋钮：选择菜单或调节时间与重量"],jp:["① 出力設定：温め強度調整（700W、500Wなど）","② 予約/時間/解凍：予約・冷凍食品の解凍","③ 調理開始/+10秒：開始、押すたびに+10秒","④ 停止/取消：一時停止・設定取消","⑤ 自動メニュー/ダイヤル：メニュー・時間・重さ調整"]}}},
-      {num:"08",icon:"laundry",label:{kr:"세탁·건조",en:"Washer/Dryer",cn:"洗衣·烘干",jp:"洗濯・乾燥"},title:{kr:"세탁기 & 건조기",en:"Washing Machine & Dryer",cn:"洗衣机与烘干机",jp:"洗濯機・乾燥機"},d:{type:"laundry",wH:{kr:"세탁기 (아래쪽 기계)",en:"Washing Machine (Lower Unit)",cn:"洗衣机（下机）",jp:"洗濯機（下部）"},wList:{kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","세탁 시작: 시작 버튼을 길게 터치합니다."],en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Washing: Hold the start button."],cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择洗衣程序。","开始洗衣：长按启动按钮开始洗衣。"],jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","洗濯開始：スタートボタンを長押しします。"]},dH:{kr:"건조기 (위쪽 기계)",en:"Dryer (Upper Unit)",cn:"烘干机（上机）",jp:"乾燥機（上部）"},dList:{kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","건조 시작: 시작 버튼을 길게 터치합니다."],en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Drying: Hold the start button."],cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择烘干程序。","开始烘干：长按启动按钮开始烘干。"],jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","乾燥開始：スタートボタンを長押しします。"]}}},
-      {num:"09",icon:"checkout",label:{kr:"퇴실 준비",en:"Check-out",cn:"退房准备",jp:"退室準備"},title:{kr:"퇴실 준비 안내",en:"Check-out Checklist",cn:"退房前确认事项",jp:"退室前の準備"},d:{type:"checklist",h:{kr:"퇴실 전 체크리스트",en:"Before You Leave",cn:"退房前请确认",jp:"退室前のチェック"},list:{kr:["사용하신 식기와 컵은 설거지해 주세요.","쓰레기는 분리수거하여 현관 신발장 옆 쓰레기통에 모아 주세요.","사용하신 조명과 냉·난방기 등 전자제품의 전원을 꺼 주세요.","퇴실 시 현관문이 잘 잠겼는지 확인해 주세요."],en:["Please wash all used dishes and cups.","Please separate trash and place it in the bins next to the shoe cabinet at the entrance.","Please turn off all lights, A/C & heating, and other electronics.","Please check that the front door is securely locked when leaving."],cn:["请清洗用过的餐具和杯子。","请做好垃圾分类，并收集到玄关鞋柜旁的垃圾桶内。","请关闭照明、空调地暖等所有电器电源。","退房时请确认大门是否已锁好。"],jp:["ご使用になった食器やコップは洗ってください。","ゴミは分別して、玄関の下駄箱横のゴミ箱にまとめてください。","照明や冷暖房などの電化製品の電源をお切りください。","退室の際は、玄関のドアがしっかり施錠されているかご確認ください。"]}}},
-      {num:"10",icon:"luggage",label:{kr:"짐보관실",en:"Luggage",cn:"行李寄存",jp:"荷物預かり"},title:{kr:"짐보관실 이용",en:"Luggage Storage",cn:"行李寄存服务",jp:"荷物預かりのご案内"},d:{type:"luggage",list:{kr:["1층과 3층 계단에 자물쇠를 이용해서 보관해 주세요.","귀중품은 직접 휴대·보관하시기 바랍니다."],en:["Please store your luggage on the 1st and 3rd floor stairs using the lock.","Please keep all valuables with you."],cn:["请使用锁具将行李存放在一楼和三楼楼梯处。","贵重物品请自行随身保管。"],jp:["1階と3階の階段に鍵を使って保管してください。","貴重品はお客様ご自身で管理をお願いいたします。"]}}},
-      {num:"11",icon:"rules",label:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",jp:"利用規約"},title:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",jp:"利用規約"},d:{type:"rules",list:{kr:[["🚭","전 객실 금연 (위반 시 특수청소비 부과)"],["🐾","반려동물 입실 불가"]],en:[["🚭","Non-smoking in all areas (special cleaning fee applies)"],["🐾","Pets are not allowed"]],cn:[["🚭","全馆禁烟（违者将收取特殊清洁费）"],["🐾","禁止携带宠物入住"]],jp:[["🚭","全室禁煙（違反時は特殊清掃費用を請求いたします）"],["🐾","ペットの同伴は不可です"]]}}},
-      {num:"12",icon:"contact",emg:1,label:{kr:"비상 연락",en:"Contact",cn:"紧急联系",jp:"緊急連絡"},title:{kr:"비상 연락처 & 인사",en:"Emergency Contact",cn:"紧急联系方式",jp:"緊急連絡先"},d:{type:"contact",h:{kr:"Thank you & Have a Nice Stay!",en:"Thank you & Have a Nice Stay!",cn:"感谢您的入住！",jp:"ご滞在ありがとうございます！"},msg:{kr:"편안하고 행복한 여행 되시길 바랍니다. 긴급한 도움이 필요하시면 하단의 비상 연락처로 연락해 주세요.",en:"We wish you a wonderful and relaxing stay. Please contact us using the emergency number below if you need urgent assistance.",cn:"祝您度过一段愉快舒适的时光。如需紧急帮助，请联系下方的紧急电话。",jp:"快適で素敵なご滞在になりますように。緊急のご用件は下部の緊急連絡先までご連絡ください。"}}}
+      {
+        num:"01",icon:"checkin",
+        label:{kr:"체크인·아웃",en:"Check-in/Out",cn:"入退房",tw:"入住·退房",jp:"入退室"},
+        title:{kr:"체크인 & 체크아웃",en:"Check-in & Check-out",cn:"入住与退房",tw:"入住與退房",jp:"チェックイン・アウト"},
+        d:{
+          type:"checkin",
+          inL:{kr:"체크인",en:"Check-in",cn:"入住",tw:"入住",jp:"チェックイン"},
+          inT:{kr:"오후 4:00",en:"4:00 PM",cn:"下午 4:00",tw:"下午 4:00",jp:"午後 4:00"},
+          inN:{kr:"도어락 비밀번호 문자 발송",en:"Door code sent via SMS",cn:"门锁密码将通过短信发送",tw:"門鎖密碼將透過簡訊發送",jp:"暗証番号はメッセージで送信"},
+          outL:{kr:"체크아웃",en:"Check-out",cn:"退房",tw:"退房",jp:"チェックアウト"},
+          outT:{kr:"오전 11:00",en:"11:00 AM",cn:"上午 11:00",tw:"上午 11:00",jp:"午前 11:00"},
+          outN:{kr:"퇴실 시간 준수 부탁드립니다.",en:"Please strictly respect check-out time.",cn:"为了下一位客人的入住，请准时退房。",tw:"為了下一位房客的入住，請準時退房。",jp:"時間厳守をお願いいたします。"}
+        }
+      },
+      {
+        num:"02",icon:"wifi",
+        label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",tw:"Wi-Fi·電視",jp:"Wi-Fi・TV"},
+        title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",tw:"Wi-Fi 與電視鏡像",jp:"Wi-Fi とテレビミラーリング"},
+        d:{
+          type:"wifi",
+          tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",tw:"電視鏡像使用方法",jp:"テレビミラーリングの使い方"},
+          steps:{
+            kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],
+            en:["Connect your phone to the room Wi-Fi.","Install the Google Home app on your phone.","Select the TV in the Google Home app.","Tap the Cast (screen transfer) button.","Once approved, your phone screen appears on the TV."],
+            cn:["连接客房 Wi-Fi。","在手机上安装 Google Home 应用。","在 Google Home 应用中选择电视。","点击屏幕传输（投屏）按钮。","连接批准后，手机画面就会显示在电视上。"],
+            tw:["連線至客房 Wi-Fi。","在手機上安裝 Google Home 應用程式。","在 Google Home 應用程式中選擇電視。","點擊螢幕投放（投屏）按鈕。","連線核准後，手機畫面即會顯示在電視上。"],
+            jp:["Wi-Fi に接続します。","スマホに Google Home アプリをインストールします。","Google Home アプリで「テレビ」を選択します。","画面転送（キャスト）ボタンを押します。","接続が承認されると、スマホ画面がテレビに表示されます。"]
+          }
+        }
+      },
+      {
+        num:"03",icon:"ac",
+        label:{kr:"냉난방기",en:"A/C & Heat",cn:"空调地暖",tw:"冷暖氣機",jp:"冷暖房"},
+        title:{kr:"냉난방기 이용법",en:"A/C & Heating Guide",cn:"空调使用方法",tw:"冷暖氣機使用方法",jp:"冷暖房の使い方"},
+        d:{
+          type:"ac",
+          pTitle:{kr:"리모컨 주요 버튼 안내",en:"Main Controller Buttons",cn:"控制器主要按钮",tw:"遙控器主要按鈕",jp:"リモコン主要ボタン"},
+          btns:{
+            kr:[["①","전원(주황)",1],["②","모드",0],["③","온도 (+/-)",0]],
+            en:[["①","Power",1],["②","Mode",0],["③","Temp (+/-)",0]],
+            cn:[["①","电源(橙色)",1],["②","模式",0],["③","温度 (+/-)",0]],
+            tw:[["①","電源(橘色)",1],["②","模式",0],["③","溫度 (+/-)",0]],
+            jp:[["①","電源",1],["②","モード",0],["③","温度 (+/-)",0]]
+          },
+          steps:{
+            kr:["① 전원 버튼(주황색 아이콘): 전원을 켜거나 끕니다.","② 모드: 냉방, 난방, 제습, 송풍, 자동 등을 변경합니다.","③ 온도 (+/-): 희망 온도를 올리거나 내립니다."],
+            en:["① Power button (orange icon): Turns the A/C on or off.","② Mode: Switch Cooling, Heating, Dehumidify, Fan, Auto.","③ Temperature (+/-): Raise or lower desired temperature."],
+            cn:["① 电源按钮（橙色图标）：开启或关闭空调。","② 模式：切换制冷、供暖、除湿、送风、自动等。","③ 温度（+/-）：调节所需温度。"],
+            tw:["① 電源按鈕（橘色圖示）：開啟或關閉冷暖氣。","② 模式：切換冷氣、暖氣、除濕、送風、自動等。","③ 溫度（+/-）：調高或調低所需溫度。"],
+            jp:["① 電源ボタン（オレンジ色）：オン・オフを切り替えます。","② モード：冷房・暖房・除湿・送風・自動などを変更します。","③ 温度（+/-）：希望温度を上げ下げします。"]
+          },
+          note:{kr:"위 3가지 버튼만으로 조작해 주세요.",en:"Please operate using only the three buttons above.",cn:"请仅使用上述三个按钮进行操作。",tw:"請僅使用上述三個按鈕進行操作。",jp:"上記の3つのボタンのみで操作してください。"}
+        }
+      },
+      {
+        num:"04",icon:"induction",
+        label:{kr:"인덕션",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH調理器"},
+        title:{kr:"인덕션 이용법",en:"Induction Cooktop",cn:"电磁炉使用方法",tw:"電磁爐使用方法",jp:"IH調理器の使い方"},
+        d:{
+          type:"induction",
+          keys:{
+            kr:["전원 (Power)","좌측 화구","타이머","우측 화구","일시정지","잠금 (3초)"],
+            en:["Power","Left Burner","Timer","Right Burner","Pause","Lock (3 sec)"],
+            cn:["电源","左侧炉头","定时","右侧炉头","暂停","锁定 (3秒)"],
+            tw:["電源","左側爐口","定時","右側爐口","暫停","鎖定 (3秒)"],
+            jp:["電源","左バーナー","タイマー","右バーナー","一時停止","ロック (3秒)"]
+          },
+          steps:{
+            kr:["전원 켜기: 전원 버튼을 길게 터치하여 잠금 버튼을 활성화합니다.","잠금 해제: 잠금 버튼을 길게 터치해 해제하면 전원 버튼이 점멸합니다.","가동 시작: 전원 버튼을 다시 길게 터치하여 전원을 켭니다.","화력 조절: 사용할 화구의 + 버튼으로 켜고 - 버튼으로 조절합니다.","전원 끄기: 전원 버튼을 길게 터치해 끕니다. (잠시 LED가 점멸합니다.)"],
+            en:["Activate: Hold Power to light up the Lock button.","Unlock: Hold Lock until Power blinks.","Power On: Hold Power to turn on the cooktop.","Heat Control: Touch + to start and - to adjust heat.","Power Off: Hold Power. The LED blinks briefly afterward."],
+            cn:["激活：长按电源键以激活锁定键。","解锁：长按锁定键解锁，电源键会闪烁。","开机：再次长按电源键开机。","火力调节：轻触对应炉头的 + 键开启，- 键调小火力。","关机：长按电源键关机（指示灯会闪烁一段时间）。"],
+            tw:["啟動：長按電源鍵以啟用鎖定鍵。","解鎖：長按鎖定鍵解鎖，電源鍵會閃爍。","開機：再次長按電源鍵開啟電源。","火力調節：輕觸欲使用爐口的 + 鍵開啟，- 鍵調小火力。","關機：長按電源鍵關閉電源（指示燈會短暫閃爍）。"],
+            jp:["起動準備：電源ボタンを長押ししロックを点灯させます。","ロック解除：ロックボタンを長押しすると電源が点滅します。","電源オン：電源ボタンを長押しして電源を入れます。","火力調整：使うバーナーの + で開始し - で調整します。","電源オフ：電源ボタンを長押しします（しばらくLEDが点滅します）。"]
+          }
+        }
+      },
+      {
+        num:"05",icon:"footbath",
+        label:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚池",tw:"足浴池",jp:"足湯"},
+        title:{kr:"족욕탕 사용법",en:"Foot Bath Guide",cn:"足浴池使用指南",tw:"足浴池使用指南",jp:"足湯の使い方"},
+        d:{
+          type:"bullets",
+          h:{kr:"힐링 족욕 안내",en:"Relaxing Foot Bath",cn:"舒缓足浴指南",tw:"舒緩足浴指南",jp:"ヒーリング足湯のご案内"},
+          list:{
+            kr:["배수 마개를 막고 온수를 받아주세요.","사용 후 마개를 열어 물을 완전히 빼주세요."],
+            en:["Close the drain stopper and fill with warm water.","Open the stopper and drain all water after use."],
+            cn:["塞住排水塞，注入温水。","使用完毕后请打开塞子排干水。"],
+            tw:["塞住排水塞並注入溫水。","使用完畢後請拔開塞子將水完全排乾。"],
+            jp:["排水栓をしてお湯をためてください。","ご利用後は栓を抜いてしっかり排水してください。"]
+          }
+        }
+      },
+      {
+        num:"06",icon:"coffee",
+        label:{kr:"커피포트",en:"Coffee Pot",cn:"咖啡壶",tw:"快煮壺",jp:"コーヒーポット"},
+        title:{kr:"커피포트 사용법",en:"Coffee Pot Guide",cn:"咖啡壶使用方法",tw:"快煮壺使用方法",jp:"コーヒーポットの使い方"},
+        d:{
+          type:"steps",
+          h:{kr:"간단 사용 순서",en:"How to Operate",cn:"操作步骤",tw:"操作步驟",jp:"操作手順"},
+          list:{
+            kr:["전원: 원형 버튼을 한 번 눌러 전원을 켭니다.","온도 설정: 원형 버튼을 돌려 희망 온도를 맞춥니다.","가열 시작: 원형 버튼을 한 번 더 눌러 가열을 시작합니다."],
+            en:["Power: Press the round button once to turn on.","Temperature: Turn the round dial to set temperature.","Heating: Press the round button once more to heat."],
+            cn:["电源：按一次圆形按钮即可开机。","温度设置：旋转圆形按钮设置所需温度。","开始加热：再次按下圆形按钮开始加热。"],
+            tw:["電源：按一下圓形按鈕即可開啟電源。","溫度設定：旋轉圓形按鈕設定所需溫度。","開始加熱：再按一下圓形按鈕開始加熱。"],
+            jp:["電源：丸いボタンを一度押して電源を入れます。","温度設定：丸いボタンを回して希望温度を設定します。","加熱開始：もう一度丸いボタンを押すと加熱が始まります。"]
+          }
+        }
+      },
+      {
+        num:"07",icon:"microwave",
+        label:{kr:"전자레인지",en:"Microwave",cn:"微波炉",tw:"微波爐",jp:"電子レンジ"},
+        title:{kr:"전자레인지 사용법",en:"Microwave Guide",cn:"微波炉使用方法",tw:"微波爐使用方法",jp:"電子レンジの使い方"},
+        d:{
+          type:"microwave",
+          warn:{
+            kr:"주의: 컵라면, 알루미늄 호일, 금속 용기, 껍질 있는 달걀은 절대 넣지 마세요!",
+            en:"Warning: NEVER put cup noodles, aluminum foil, metal containers, or eggs with shells inside!",
+            cn:"注意：切勿放入杯面、铝箔纸、金属容器或带壳鸡蛋！",
+            tw:"注意：切勿放入泡麵碗、鋁箔紙、金屬容器或帶殼雞蛋！",
+            jp:"注意：カップ麺、アルミホイル、金属容器、殻付き卵は絶対に入れないでください！"
+          },
+          qH:{kr:"빠른 사용 순서",en:"Quick Start",cn:"快速操作步骤",tw:"快速操作步驟",jp:"簡単操作手順"},
+          qList:{
+            kr:["출력 설정: ① 버튼을 한 번 눌러 P100 (700W)으로 설정합니다.","시간 설정: ⑤ 다이얼을 시계 방향으로 돌려 시간을 맞춥니다.","조리 시작: ③ 버튼을 한 번 눌러 조리를 시작합니다."],
+            en:["Output: Press ① once to select P100 (700W).","Time: Turn dial ⑤ clockwise to set time.","Start: Press ③ once to start heating."],
+            cn:["输出设置：按一次 ① 按钮设置为 P100 (700W)。","时间设置：顺时针旋转 ⑤ 旋钮设定时间。","开始烹饪：按一次 ③ 按钮开始加热。"],
+            tw:["火力設定：按一下 ① 按鈕設定為 P100 (700W)。","時間設定：順時針旋轉 ⑤ 旋鈕設定時間。","開始烹調：按一下 ③ 按鈕開始加熱。"],
+            jp:["出力設定：① を一度押して P100 (700W) に設定します。","時間設定：⑤ ダイヤルを時計回りに回して時間を設定します。","調理開始：③ を一度押して加熱を始めます。"]
+          },
+          bH:{kr:"버튼별 기능 안내",en:"Button Guide",cn:"按钮功能说明",tw:"按鈕功能說明",jp:"各ボタンの機能"},
+          bList:{
+            kr:["① 출력설정: 데우기 강도 조절 (700W, 500W 등)","② 예약 / 시간 / 해동: 조리 예약 및 냉동식품 해동","③ 조리시작 / +10초: 시작 및 누를 때마다 +10초","④ 정지 / 취소: 일시 정지 또는 설정 취소","⑤ 자동조리 선택 & 다이얼: 메뉴·시간·무게 조절"],
+            en:["① Power Level: Adjust power (700W, 500W, etc.)","② Timer / Defrost: Schedule or defrost frozen food","③ Start / +10s: Start or add 10 seconds per press","④ Stop / Cancel: Pause or cancel settings","⑤ Auto Cook / Dial: Menu, time and weight"],
+            cn:["① 输出设置：调节加热强度（700W、500W等）","② 预约/时间/解冻：预约及解冻冷冻食品","③ 开始/+10秒：开始加热，每按一次增加10秒","④ 停止/取消：暂停或取消设置","⑤ 自动菜单/旋钮：选择菜单或调节时间与重量"],
+            tw:["① 火力設定：調節加熱強度（700W、500W 等）","② 預約/時間/解凍：預約烹調及冷凍食品解凍","③ 開始/+10秒：開始加熱，每按一次增加 10 秒","④ 停止/取消：暫停或取消設定","⑤ 自動菜單/旋鈕：選擇菜單或調節時間與重量"],
+            jp:["① 出力設定：温め強度調整（700W、500Wなど）","② 予約/時間/解凍：予約・冷凍食品の解凍","③ 調理開始/+10秒：開始、押すたびに+10秒","④ 停止/取消：一時停止・設定取消","⑤ 自動メニュー/ダイヤル：メニュー・時間・重さ調整"]
+          }
+        }
+      },
+      {
+        num:"08",icon:"laundry",
+        label:{kr:"세탁·건조",en:"Washer/Dryer",cn:"洗衣·烘干",tw:"洗衣·烘乾",jp:"洗濯・乾燥"},
+        title:{kr:"세탁기 & 건조기",en:"Washing Machine & Dryer",cn:"洗衣机与烘干机",tw:"洗衣機與烘衣機",jp:"洗濯機・乾燥機"},
+        d:{
+          type:"laundry",
+          wH:{kr:"세탁기 (아래쪽 기계)",en:"Washing Machine (Lower Unit)",cn:"洗衣机（下机）",tw:"洗衣機（下方機台）",jp:"洗濯機（下部）"},
+          wList:{
+            kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","세탁 시작: 시작 버튼을 길게 터치합니다."],
+            en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Washing: Hold the start button."],
+            cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择洗衣程序。","开始洗衣：长按启动按钮开始洗衣。"],
+            tw:["開啟電源：長按電源鍵開機。","選擇行程：轉動旋鈕選擇洗衣模式。","開始洗衣：長按啟動按鈕開始洗衣。"],
+            jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","洗濯開始：スタートボタンを長押しします。"]
+          },
+          dH:{kr:"건조기 (위쪽 기계)",en:"Dryer (Upper Unit)",cn:"烘干机（上机）",tw:"烘衣機（上方機台）",jp:"乾燥機（上部）"},
+          dList:{
+            kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","건조 시작: 시작 버튼을 길게 터치합니다."],
+            en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Drying: Hold the start button."],
+            cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择烘干程序。","开始烘干：长按启动按钮开始烘干。"],
+            tw:["開啟電源：長按電源鍵開機。","選擇行程：轉動旋鈕選擇烘衣模式。","開始烘衣：長按啟動按鈕開始烘衣。"],
+            jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","乾燥開始：スタートボタンを長押しします。"]
+          }
+        }
+      },
+      {
+        num:"09",icon:"checkout",
+        label:{kr:"퇴실 준비",en:"Check-out",cn:"退房准备",tw:"退房準備",jp:"退室準備"},
+        title:{kr:"퇴실 준비 안내",en:"Check-out Checklist",cn:"退房前确认事项",tw:"退房前確認事項",jp:"退室前の準備"},
+        d:{
+          type:"checklist",
+          h:{kr:"퇴실 전 체크리스트",en:"Before You Leave",cn:"退房前请确认",tw:"退房前請確認",jp:"退室前のチェック"},
+          list:{
+            kr:["사용하신 식기와 컵은 설거지해 주세요.","쓰레기는 분리수거하여 현관 신발장 옆 쓰레기통에 모아 주세요.","사용하신 조명과 냉·난방기 등 전자제품의 전원을 꺼 주세요.","퇴실 시 현관문이 잘 잠겼는지 확인해 주세요."],
+            en:["Please wash all used dishes and cups.","Please separate trash and place it in the bins next to the shoe cabinet at the entrance.","Please turn off all lights, A/C & heating, and other electronics.","Please check that the front door is securely locked when leaving."],
+            cn:["请清洗用过的餐具和杯子。","请做好垃圾分类，并收集到玄关鞋柜旁的垃圾桶内。","请关闭照明、空调地暖等所有电器电源。","退房时请确认大门是否已锁好。"],
+            tw:["請清洗使用過的餐具與杯子。","請做好垃圾分類，並集中放置於玄關鞋櫃旁的垃圾桶內。","請關閉照明、冷暖氣等所有電器電源。","退房時請確認大門是否已確實上鎖。"],
+            jp:["ご使用になった食器やコップは洗ってください。","ゴミは分別して、玄関の下駄箱横のゴミ箱にまとめてください。","照明や冷暖房などの電化製品の電源をお切りください。","退室の際は、玄関のドアがしっかり施錠されているかご確認ください。"]
+          }
+        }
+      },
+      {
+        num:"10",icon:"luggage",
+        label:{kr:"짐보관실",en:"Luggage",cn:"行李寄存",tw:"行李寄放",jp:"荷物預かり"},
+        title:{kr:"짐보관실 이용",en:"Luggage Storage",cn:"行李寄存服务",tw:"行李寄放服務",jp:"荷物預かりのご案内"},
+        d:{
+          type:"luggage",
+          list:{
+            kr:["1층과 3층 계단에 자물쇠를 이용해서 보관해 주세요.","귀중품은 직접 휴대·보관하시기 바랍니다."],
+            en:["Please store your luggage on the 1st and 3rd floor stairs using the lock.","Please keep all valuables with you."],
+            cn:["请使用锁具将行李存放在一楼和三楼楼梯处。","贵重物品请自行随身保管。"],
+            tw:["請使用密碼鎖將行李寄放於 1 樓與 3 樓樓梯間。","貴重物品請自行隨身攜帶保管。"],
+            jp:["1階と3階の階段に鍵を使って保管してください。","貴重品はお客様ご自身で管理をお願いいたします。"]
+          }
+        }
+      },
+      {
+        num:"11",icon:"rules",
+        label:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",tw:"住宿規範",jp:"利用規約"},
+        title:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",tw:"住宿規範",jp:"利用規約"},
+        d:{
+          type:"rules",
+          list:{
+            kr:[["🚭","전 객실 금연 (위반 시 특수청소비 부과)"],["🐾","반려동물 입실 불가"]],
+            en:[["🚭","Non-smoking in all areas (special cleaning fee applies)"],["🐾","Pets are not allowed"]],
+            cn:[["🚭","全馆禁烟（违者将收取特殊清洁费）"],["🐾","禁止携带宠物入住"]],
+            tw:[["🚭","全館禁菸（違者將收取特殊清潔費）"],["🐾","禁止攜帶寵物入住"]],
+            jp:[["🚭","全室禁煙（違反時は特殊清掃費用を請求いたします）"],["🐾","ペットの同伴は不可です"]]
+          }
+        }
+      },
+      {
+        num:"12",icon:"contact",emg:1,
+        label:{kr:"비상 연락",en:"Contact",cn:"紧急联系",tw:"緊急聯絡",jp:"緊急連絡"},
+        title:{kr:"비상 연락처 & 인사",en:"Emergency Contact",cn:"紧急联系方式",tw:"緊急聯絡方式",jp:"緊急連絡先"},
+        d:{
+          type:"contact",
+          h:{kr:"Thank you & Have a Nice Stay!",en:"Thank you & Have a Nice Stay!",cn:"感谢您的入住！",tw:"感謝您的入住！",jp:"ご滞在ありがとうございます！"},
+          msg:{
+            kr:"편안하고 행복한 여행 되시길 바랍니다. 긴급한 도움이 필요하시면 하단의 비상 연락처로 연락해 주세요.",
+            en:"We wish you a wonderful and relaxing stay. Please contact us using the emergency number below if you need urgent assistance.",
+            cn:"祝您度过一段愉快舒适的时光。如需紧急帮助，请联系下方的紧急电话。",
+            tw:"祝您度過一段愉快舒適的時光。如需緊急協助，請聯繫下方的緊急聯絡電話。",
+            jp:"快適で素敵なご滞在になりますように。緊急のご用件は下部の緊急連絡先までご連絡ください。"
+          }
+        }
+      }
     ];
 
     let lang = "kr", idx = -1, isOpen = false, toastTimer = null;
@@ -331,7 +547,8 @@
 
     function setLang(l) {
       lang = l;
-      document.documentElement.lang = l === "kr" ? "ko" : l === "cn" ? "zh" : l;
+      const htmlLangMap = {kr:"ko", en:"en", cn:"zh-Hans", tw:"zh-Hant", jp:"ja"};
+      document.documentElement.lang = htmlLangMap[l] || l;
       const t = UI[l];
       $("brandTitle").textContent = t.title;
       $("brandSub").textContent = t.sub;
